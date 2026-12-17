@@ -17,6 +17,18 @@
   <img src="https://img.shields.io/badge/Screen%20Recording-not%20needed-10b981" alt="Screen Recording not needed" />
 </p>
 
+## Commercial Video
+
+<p align="center">
+  <strong>▶ Workbench commercial</strong> — 24 s · 1080 × 1920 vertical · English
+</p>
+
+https://github.com/user-attachments/assets/6c4badd3-8431-40dc-aa83-cef5a6658735
+
+<p align="center">
+  <a href="docs/media/workbench-commercial.mp4">Open or download the MP4</a> · <a href="docs/media/workbench-commercial-poster.jpg">Poster frame</a>
+</p>
+
 ---
 
 **Workbench** gives each physical display its own **setup**: a saved layout of resizable, split panes. When you press **Start**, Workbench opens any missing macOS apps and fits their real windows into the assigned pane rectangles. Apps stay real native windows with full-speed, native interaction. Terminals and websites run in borderless Workbench panes.
@@ -44,17 +56,6 @@ The Homebrew 7+ trust step is required for third-party taps. The cask is also av
 - Builds are ad-hoc signed with a stable bundle identity (`com.workbench.app`) and are **not notarized**; on first launch, right-click the app and choose **Open** (or allow it in **System Settings → Privacy & Security**).
 - The release is self-contained and requires macOS 14 or later. Accessibility permission is still required to manage app windows.
 - To build from source instead, follow **Quick Start** below.
-
-## Commercial Video
-
-<p align="center">
-  <video src="docs/media/workbench-commercial.mp4" poster="docs/media/workbench-commercial-poster.jpg" controls muted playsinline width="360"></video><br/>
-  <sub><strong>Workbench commercial</strong> — 24 s · 1080 × 1920 vertical · English</sub>
-</p>
-
-<p align="center">
-  <a href="docs/media/workbench-commercial.mp4">Open or download the MP4</a> · <a href="docs/media/workbench-commercial-poster.jpg">Poster frame</a>
-</p>
 
 ## Quick Start
 
