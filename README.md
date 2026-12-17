@@ -23,7 +23,11 @@
   <strong>▶ Workbench commercial</strong> — 24 s · 1080 × 1920 vertical · English
 </p>
 
+<div align="center">
+
 https://github.com/user-attachments/assets/6c4badd3-8431-40dc-aa83-cef5a6658735
+
+</div>
 
 <p align="center">
   <a href="docs/media/workbench-commercial.mp4">Open or download the MP4</a> · <a href="docs/media/workbench-commercial-poster.jpg">Poster frame</a>
