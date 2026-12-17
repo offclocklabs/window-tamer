@@ -28,6 +28,11 @@ All screenshots are 2× PNG exports (840 px wide) rendered from the actual Swift
 | [`screens/pane-editor.png`](screens/pane-editor.png) | 420 × 860 | Edit Pane page with Terminal/Web/macOS App type picker and two stacked apps in one space | "Two apps. One space." |
 | [`screens/app-catalog.png`](screens/app-catalog.png) | 420 × 860 | App Catalog with terminal, website, and macOS app presets | "Reusable building blocks." |
 | [`screens/app-editor.png`](screens/app-editor.png) | 420 × 860 | Edit App page with name, type picker, macOS app selector, path, and optional window title | "Bring any app." |
+| [`screens/reference-deep-focus.png`](screens/reference-deep-focus.png) | 2560 × 1440 | Managed screen reference: **Deep Focus** with Writing app, Local Dashboard, Dev Server, and the floating ⇄ button | "Real windows. One clean layout." |
+| [`screens/reference-deep-focus-calculator.png`](screens/reference-deep-focus-calculator.png) | 2560 × 1440 | Same screen after swapping to **Calculator**, centered as a fixed-size app | "Two apps. One space. Instant swap." |
+| [`screens/reference-research-notes.png`](screens/reference-research-notes.png) | 1512 × 982 | Managed screen reference: **Research & Notes** with Docs Web pane and Notes app | "Read and capture, side by side." |
+| [`screens/reference-build-monitor.png`](screens/reference-build-monitor.png) | 1920 × 1080 | Managed screen reference: **Build & Monitor** with Dev Server, Tests, and Preview | "Build, test, and preview at a glance." |
+| [`screens/reference-launchpad.png`](screens/reference-launchpad.png) | 1920 × 1080 | Managed screen reference: **Launchpad** with one full-display scratchpad terminal | "One pane. All focus." |
 
 ### Suggested crops
 
@@ -82,9 +87,9 @@ All screenshots are 2× PNG exports (840 px wide) rendered from the actual Swift
 | --- | --- | --- | --- |
 | 0.0–3.0 s | Dark background. Workbench menu bar icon pulses into view; a single display outline fades in. | **Your displays, ready for work.** | Soft synth hit; slow push-in. |
 | 3.0–7.0 s | `tray-panel.png` slides in; color-coded layout thumbnails animate into their splits. | **One setup per display.** | Light tick/whoosh as each pane locks in. |
-| 7.0–11.0 s | Three floating panels appear: a real macOS app window, a terminal, a browser; they glide into the layout rectangles without title bars. | **Real windows. Native speed. No screen capture.** | Clean bass pulse; windows land on beat. |
+| 7.0–11.0 s | `reference-deep-focus.png` fades into a real layout: a macOS app window, a dashboard, and a terminal; panes slide into their rectangles without extra title bars. | **Real windows. Native speed. No screen capture.** | Clean bass pulse; windows land on beat. |
 | 11.0–15.0 s | Cursor drags a gutter; app window and panes resize smoothly; fixed-size Calculator recenters. | **Drag. Resize. It adapts.** | Subtle rubber-band/slide sound. |
-| 15.0–21.0 s | Cut to `pane-editor.png`; two app cards stack in the same space; the floating **⇄** button glows, then apps swap on screen. | **Two apps. One space. Instant swap.** | Rising two-note motif; swap click on the beat. |
+| 15.0–21.0 s | Cut to `pane-editor.png`; two app cards stack in the same space; crossfade `reference-deep-focus.png` → `reference-deep-focus-calculator.png` while the floating **⇄** button glows. | **Two apps. One space. Instant swap.** | Rising two-note motif; swap click on the beat. |
 | 21.0–25.0 s | Quick montage of `management-setups.png` → `setup-detail.png` → `app-catalog.png` → `app-editor.png` with smooth slide transitions. | **Setups → Setup → Pane. Everything in one window.** | Rhythmic UI ticks. |
 | 25.0–30.0 s | Everything collapses to a clean Workbench icon and wordmark on dark background. | **Workbench** / *Your displays, ready for work.* / "macOS 14+ · Accessibility powered · No screen recording" | Final warm synth chord; button click; logo settles. |
 
@@ -153,7 +158,14 @@ Suggested small print on the end card:
 - [x] `docs/screens/pane-editor.png`
 - [x] `docs/screens/app-catalog.png`
 - [x] `docs/screens/app-editor.png`
+- [x] `docs/screens/reference-deep-focus.png`
+- [x] `docs/screens/reference-deep-focus-calculator.png`
+- [x] `docs/screens/reference-research-notes.png`
+- [x] `docs/screens/reference-build-monitor.png`
+- [x] `docs/screens/reference-launchpad.png`
 - [x] `docs/demo-workspace.json`
+- [x] `docs/reference-screens.md`
+- [x] `Casks/window-tamer.rb`
 - [x] `Resources/icon_1024.png`
 - [x] `README.md` screenshot gallery and product copy
 

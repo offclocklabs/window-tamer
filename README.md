@@ -31,6 +31,16 @@ Workbench lives in the **menu bar** — it has no Dock icon and no main titled w
 
 Prebuilt packages are published on the repository's [Releases page](../../releases/latest).
 
+### Homebrew
+
+```bash
+brew tap DieikRamos/window-tamer
+brew trust DieikRamos/window-tamer
+brew install --cask window-tamer
+```
+
+The Homebrew 7+ trust step is required for third-party taps. The cask is also available in this repository at [`Casks/window-tamer.rb`](Casks/window-tamer.rb). The Homebrew package installs the same ad-hoc signed `Workbench.app` and requires macOS 14+ on Apple silicon.
+
 - Builds are ad-hoc signed with a stable bundle identity (`com.workbench.app`) and are **not notarized**; on first launch, right-click the app and choose **Open** (or allow it in **System Settings → Privacy & Security**).
 - The release is self-contained and requires macOS 14 or later. Accessibility permission is still required to manage app windows.
 - To build from source instead, follow **Quick Start** below.
@@ -93,6 +103,40 @@ All product images live in [`docs/screens/`](docs/screens/) and are rendered fro
       <img src="docs/screens/app-editor.png" width="330" alt="App editor page" /><br/>
       <sub><strong>Edit App</strong> — command, URL, or real macOS application</sub>
     </td>
+  </tr>
+</table>
+
+### Managed screen references
+
+High-resolution reference renders of the demo setups on managed displays — synthetic content, no real app data, no personal information. See [`docs/reference-screens.md`](docs/reference-screens.md) for layout details and usage notes.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screens/reference-deep-focus.png" width="480" alt="Deep Focus managed screen reference" /><br/>
+      <sub><strong>Deep Focus</strong> — Writing app + Local Dashboard + Dev Server, with the ⇄ swap button</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screens/reference-deep-focus-calculator.png" width="480" alt="Deep Focus with Calculator active after swap" /><br/>
+      <sub><strong>Deep Focus (Calculator active)</strong> — instant swap, fixed-size app centered</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screens/reference-research-notes.png" width="430" alt="Research & Notes managed screen reference" /><br/>
+      <sub><strong>Research & Notes</strong> — borderless Docs pane + native Notes app</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screens/reference-build-monitor.png" width="480" alt="Build & Monitor managed screen reference" /><br/>
+      <sub><strong>Build & Monitor</strong> — Dev Server, Tests, and Preview in a nested split</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screens/reference-launchpad.png" width="480" alt="Launchpad managed screen reference" /><br/>
+      <sub><strong>Launchpad</strong> — a single borderless Scratchpad terminal</sub>
+    </td>
+    <td width="50%"></td>
   </tr>
 </table>
 
@@ -581,18 +625,22 @@ window-tamer/
 ├── Makefile                      # build/app/run/debug/clean
 ├── README.md                     # this document
 ├── .gitignore                    # .build/, .swiftpm/, dist/, .DS_Store
+├── Casks/
+│   └── window-tamer.rb           # Homebrew cask definition
 ├── Resources/
 │   └── icon_1024.png             # source icon used to generate Workbench.icns
 ├── docs/
 │   ├── demo-workspace.json       # synthetic demo configuration (safe to share)
 │   ├── media-kit.md              # screenshot guide + commercial video storyboard
+│   ├── reference-screens.md      # managed screen reference image guide
 │   └── screens/
 │       ├── management-setups.png # Setups home page
 │       ├── setup-detail.png      # Setup detail page
 │       ├── pane-editor.png       # Pane editor with stacked apps
 │       ├── app-catalog.png       # App catalog page
 │       ├── app-editor.png        # App editor page
-│       └── tray-panel.png        # Menu bar panel
+│       ├── tray-panel.png        # Menu bar panel
+│       └── reference-*.png       # synthetic managed-screen references
 ├── scripts/
 │   ├── build-app.sh              # build + bundle + .icns + stable ad-hoc codesign
 │   └── make-icon.py              # optional icon_1024.png generator (Pillow)
