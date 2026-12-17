@@ -45,6 +45,17 @@ The Homebrew 7+ trust step is required for third-party taps. The cask is also av
 - The release is self-contained and requires macOS 14 or later. Accessibility permission is still required to manage app windows.
 - To build from source instead, follow **Quick Start** below.
 
+## Commercial Video
+
+<p align="center">
+  <video src="docs/media/workbench-commercial.mp4" poster="docs/media/workbench-commercial-poster.jpg" controls muted playsinline width="360"></video><br/>
+  <sub><strong>Workbench commercial</strong> — 24 s · 1080 × 1920 vertical · English</sub>
+</p>
+
+<p align="center">
+  <a href="docs/media/workbench-commercial.mp4">Open or download the MP4</a> · <a href="docs/media/workbench-commercial-poster.jpg">Poster frame</a>
+</p>
+
 ## Quick Start
 
 Requirements: macOS 14+, Swift 6 command-line tools (Xcode Command Line Tools), and internet access on the first build (SwiftPM fetches [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm)). No developer certificate is required: the bundle is ad-hoc signed with a stable designated requirement.
@@ -633,6 +644,9 @@ window-tamer/
 │   ├── demo-workspace.json       # synthetic demo configuration (safe to share)
 │   ├── media-kit.md              # screenshot guide + commercial video storyboard
 │   ├── reference-screens.md      # managed screen reference image guide
+│   ├── media/
+│   │   ├── workbench-commercial.mp4         # 24 s vertical commercial (English)
+│   │   └── workbench-commercial-poster.jpg  # poster frame
 │   └── screens/
 │       ├── management-setups.png # Setups home page
 │       ├── setup-detail.png      # Setup detail page

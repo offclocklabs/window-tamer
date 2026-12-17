@@ -33,6 +33,8 @@ All screenshots are 2× PNG exports (840 px wide) rendered from the actual Swift
 | [`screens/reference-research-notes.png`](screens/reference-research-notes.png) | 1512 × 982 | Managed screen reference: **Research & Notes** with Docs Web pane and Notes app | "Read and capture, side by side." |
 | [`screens/reference-build-monitor.png`](screens/reference-build-monitor.png) | 1920 × 1080 | Managed screen reference: **Build & Monitor** with Dev Server, Tests, and Preview | "Build, test, and preview at a glance." |
 | [`screens/reference-launchpad.png`](screens/reference-launchpad.png) | 1920 × 1080 | Managed screen reference: **Launchpad** with one full-display scratchpad terminal | "One pane. All focus." |
+| [`media/workbench-commercial.mp4`](media/workbench-commercial.mp4) | 1080 × 1920 · 24 s | Finished English vertical commercial: **Workbench — Tame your windows** (H.264 + AAC) | "Tame your windows." |
+| [`media/workbench-commercial-poster.jpg`](media/workbench-commercial-poster.jpg) | 1080 × 1920 | Poster frame for the commercial end card | "Tame your windows." |
 
 ### Suggested crops
 
@@ -165,6 +167,8 @@ Suggested small print on the end card:
 - [x] `docs/screens/reference-launchpad.png`
 - [x] `docs/demo-workspace.json`
 - [x] `docs/reference-screens.md`
+- [x] `docs/media/workbench-commercial.mp4`
+- [x] `docs/media/workbench-commercial-poster.jpg`
 - [x] `Casks/window-tamer.rb`
 - [x] `Resources/icon_1024.png`
 - [x] `README.md` screenshot gallery and product copy
