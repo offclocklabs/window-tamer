@@ -1,0 +1,298 @@
+{
+  "apps": [
+    {
+      "appPath": "",
+      "bundleId": "",
+      "command": "",
+      "cwd": "",
+      "id": "20000000-0000-4000-8000-000000000001",
+      "kind": "terminal",
+      "name": "Terminal",
+      "url": "",
+      "windowTitle": ""
+    },
+    {
+      "appPath": "",
+      "bundleId": "",
+      "command": "npm run dev",
+      "cwd": "~/Projects/demo-app",
+      "id": "20000000-0000-4000-8000-000000000002",
+      "kind": "terminal",
+      "name": "Dev Server",
+      "url": "",
+      "windowTitle": ""
+    },
+    {
+      "appPath": "",
+      "bundleId": "",
+      "command": "",
+      "cwd": "",
+      "id": "20000000-0000-4000-8000-000000000003",
+      "kind": "web",
+      "name": "Local Dashboard",
+      "url": "http://localhost:3000",
+      "windowTitle": ""
+    },
+    {
+      "appPath": "",
+      "bundleId": "",
+      "command": "",
+      "cwd": "",
+      "id": "20000000-0000-4000-8000-000000000004",
+      "kind": "web",
+      "name": "Docs",
+      "url": "https://developer.apple.com/documentation/accessibility",
+      "windowTitle": ""
+    },
+    {
+      "appPath": "/System/Applications/TextEdit.app",
+      "bundleId": "com.apple.TextEdit",
+      "command": "",
+      "cwd": "",
+      "id": "20000000-0000-4000-8000-000000000005",
+      "kind": "app",
+      "name": "TextEdit",
+      "url": "",
+      "windowTitle": ""
+    },
+    {
+      "appPath": "/System/Applications/Calculator.app",
+      "bundleId": "com.apple.calculator",
+      "command": "",
+      "cwd": "",
+      "id": "20000000-0000-4000-8000-000000000006",
+      "kind": "app",
+      "name": "Calculator",
+      "url": "",
+      "windowTitle": ""
+    },
+    {
+      "appPath": "/System/Applications/Notes.app",
+      "bundleId": "com.apple.Notes",
+      "command": "",
+      "cwd": "",
+      "id": "20000000-0000-4000-8000-000000000007",
+      "kind": "app",
+      "name": "Notes",
+      "url": "",
+      "windowTitle": ""
+    }
+  ],
+  "selectedWorkspaceId": "10000000-0000-4000-8000-000000000001",
+  "version": 4,
+  "workspaces": [
+    {
+      "displayName": "Studio Display",
+      "displayUUID": "demo-studio-display",
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "Deep Focus",
+      "root": {
+        "axis": "horizontal",
+        "children": [
+          {
+            "id": "40000000-0000-4000-8000-000000000001",
+            "pane": {
+              "appName": "TextEdit",
+              "appPath": "/System/Applications/TextEdit.app",
+              "appStack": [
+                {
+                  "appPath": "/System/Applications/TextEdit.app",
+                  "bundleId": "com.apple.TextEdit",
+                  "id": "50000000-0000-4000-8000-000000000001",
+                  "name": "TextEdit",
+                  "windowTitle": ""
+                },
+                {
+                  "appPath": "/System/Applications/Calculator.app",
+                  "bundleId": "com.apple.calculator",
+                  "id": "50000000-0000-4000-8000-000000000002",
+                  "name": "Calculator",
+                  "windowTitle": ""
+                }
+              ],
+              "appStackIndex": 0,
+              "bundleId": "com.apple.TextEdit",
+              "command": "",
+              "cwd": "",
+              "kind": "app",
+              "title": "Writing",
+              "url": "",
+              "windowTitle": ""
+            }
+          },
+          {
+            "axis": "vertical",
+            "children": [
+              {
+                "id": "40000000-0000-4000-8000-000000000002",
+                "pane": {
+                  "appName": "",
+                  "appPath": "",
+                  "bundleId": "",
+                  "command": "",
+                  "cwd": "",
+                  "kind": "web",
+                  "title": "Dashboard",
+                  "url": "http://localhost:3000",
+                  "windowTitle": ""
+                }
+              },
+              {
+                "id": "40000000-0000-4000-8000-000000000003",
+                "pane": {
+                  "appName": "",
+                  "appPath": "",
+                  "bundleId": "",
+                  "command": "npm run dev",
+                  "cwd": "~/Projects/demo-app",
+                  "kind": "terminal",
+                  "title": "Dev Server",
+                  "url": "",
+                  "windowTitle": ""
+                }
+              }
+            ],
+            "id": "30000000-0000-4000-8000-000000000002",
+            "ratios": [
+              0.5,
+              0.5
+            ]
+          }
+        ],
+        "id": "30000000-0000-4000-8000-000000000001",
+        "ratios": [
+          0.68,
+          0.32
+        ]
+      }
+    },
+    {
+      "displayName": "Built-in Display",
+      "displayUUID": "demo-built-in-display",
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "Research & Notes",
+      "root": {
+        "axis": "horizontal",
+        "children": [
+          {
+            "id": "40000000-0000-4000-8000-000000000004",
+            "pane": {
+              "appName": "",
+              "appPath": "",
+              "bundleId": "",
+              "command": "",
+              "cwd": "",
+              "kind": "web",
+              "title": "Docs",
+              "url": "https://developer.apple.com/documentation/accessibility",
+              "windowTitle": ""
+            }
+          },
+          {
+            "id": "40000000-0000-4000-8000-000000000005",
+            "pane": {
+              "appName": "Notes",
+              "appPath": "/System/Applications/Notes.app",
+              "bundleId": "com.apple.Notes",
+              "command": "",
+              "cwd": "",
+              "kind": "app",
+              "title": "Notes",
+              "url": "",
+              "windowTitle": ""
+            }
+          }
+        ],
+        "id": "30000000-0000-4000-8000-000000000003",
+        "ratios": [
+          0.56,
+          0.44
+        ]
+      }
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "name": "Build & Monitor",
+      "root": {
+        "axis": "horizontal",
+        "children": [
+          {
+            "id": "40000000-0000-4000-8000-000000000006",
+            "pane": {
+              "appName": "",
+              "appPath": "",
+              "bundleId": "",
+              "command": "npm run dev",
+              "cwd": "~/Projects/demo-app",
+              "kind": "terminal",
+              "title": "Dev Server",
+              "url": "",
+              "windowTitle": ""
+            }
+          },
+          {
+            "axis": "vertical",
+            "children": [
+              {
+                "id": "40000000-0000-4000-8000-000000000007",
+                "pane": {
+                  "appName": "",
+                  "appPath": "",
+                  "bundleId": "",
+                  "command": "npm test",
+                  "cwd": "~/Projects/demo-app",
+                  "kind": "terminal",
+                  "title": "Tests",
+                  "url": "",
+                  "windowTitle": ""
+                }
+              },
+              {
+                "id": "40000000-0000-4000-8000-000000000008",
+                "pane": {
+                  "appName": "",
+                  "appPath": "",
+                  "bundleId": "",
+                  "command": "",
+                  "cwd": "",
+                  "kind": "web",
+                  "title": "Preview",
+                  "url": "http://localhost:3000",
+                  "windowTitle": ""
+                }
+              }
+            ],
+            "id": "30000000-0000-4000-8000-000000000005",
+            "ratios": [
+              0.58,
+              0.42
+            ]
+          }
+        ],
+        "id": "30000000-0000-4000-8000-000000000004",
+        "ratios": [
+          0.58,
+          0.42
+        ]
+      }
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "name": "Launchpad",
+      "root": {
+        "id": "40000000-0000-4000-8000-000000000009",
+        "pane": {
+          "appName": "",
+          "appPath": "",
+          "bundleId": "",
+          "command": "",
+          "cwd": "",
+          "kind": "terminal",
+          "title": "Scratchpad",
+          "url": "",
+          "windowTitle": ""
+        }
+      }
+    }
+  ]
+}
