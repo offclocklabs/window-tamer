@@ -27,6 +27,14 @@ Workbench lives in the **menu bar** — it has no Dock icon and no main titled w
 
 > Native Swift / SwiftUI / AppKit project. The repository is named `window-tamer`; the app is **Workbench** (bundle identifier `com.workbench.app`).
 
+## Download
+
+Prebuilt packages are published on the repository's [Releases page](../../releases/latest).
+
+- Builds are ad-hoc signed with a stable bundle identity (`com.workbench.app`) and are **not notarized**; on first launch, right-click the app and choose **Open** (or allow it in **System Settings → Privacy & Security**).
+- The release is self-contained and requires macOS 14 or later. Accessibility permission is still required to manage app windows.
+- To build from source instead, follow **Quick Start** below.
+
 ## Quick Start
 
 Requirements: macOS 14+, Swift 6 command-line tools (Xcode Command Line Tools), and internet access on the first build (SwiftPM fetches [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm)). No developer certificate is required: the bundle is ad-hoc signed with a stable designated requirement.

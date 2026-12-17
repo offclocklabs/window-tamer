@@ -13,6 +13,12 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Workbench"
 
+# Release artifacts must not ship debug symbols or absolute build paths
+# (they can include the builder's local user path).
+if [ "$CONFIG" = "release" ]; then
+  strip -S -x "$APP/Contents/MacOS/Workbench" >/dev/null 2>&1 || true
+fi
+
 # App icon (rendered from Resources/icon_1024.png into a .icns)
 ICON_PNG="Resources/icon_1024.png"
 if [ -f "$ICON_PNG" ]; then
