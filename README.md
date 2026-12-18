@@ -639,6 +639,7 @@ window-tamer/
 ├── Package.swift                 # SwiftPM: macOS 14+, Window Tamer executable, SwiftTerm 1.99.6
 ├── Package.resolved              # dependency pins
 ├── Makefile                      # build/app/run/debug/clean
+├── AGENTS.md                     # contributor and AI-agent contribution standards
 ├── README.md                     # this document
 ├── .gitignore                    # .build/, .swiftpm/, dist/, .DS_Store
 ├── Casks/
