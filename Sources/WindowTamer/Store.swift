@@ -3,7 +3,7 @@ import Combine
 import AppKit
 import ApplicationServices
 
-private struct WorkbenchDocument: Codable {
+private struct WindowTamerDocument: Codable {
     var version: Int = 4
     var selectedWorkspaceId: UUID?
     var workspaces: [Workspace] = []
@@ -25,7 +25,7 @@ enum ManagementPage: Equatable {
     case appEditor(AppEditorMode)
 }
 
-final class WorkbenchStore: ObservableObject {
+final class WindowTamerStore: ObservableObject {
     @Published var workspaces: [Workspace] = []
     @Published var selectedWorkspaceId: UUID = UUID()
     @Published var apps: [AppDefinition] = []
@@ -47,12 +47,12 @@ final class WorkbenchStore: ObservableObject {
     init(configURL: URL? = nil) {
         if let configURL {
             self.configURL = configURL
-        } else if let env = ProcessInfo.processInfo.environment["WORKBENCH_CONFIG"], !env.isEmpty {
+        } else if let env = ProcessInfo.processInfo.environment["WINDOW_TAMER_CONFIG"], !env.isEmpty {
             self.configURL = URL(fileURLWithPath: (env as NSString).expandingTildeInPath)
         } else {
             let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
                 ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-            self.configURL = base.appendingPathComponent("Workbench", isDirectory: true)
+            self.configURL = base.appendingPathComponent("Window Tamer", isDirectory: true)
                 .appendingPathComponent("workspaces.json")
         }
         load()
@@ -76,7 +76,7 @@ final class WorkbenchStore: ObservableObject {
         var needsSave = false
         if !legacy,
            let data = try? Data(contentsOf: configURL),
-           let document = try? JSONDecoder().decode(WorkbenchDocument.self, from: data),
+           let document = try? JSONDecoder().decode(WindowTamerDocument.self, from: data),
            !document.workspaces.isEmpty {
             workspaces = document.workspaces
             apps = document.apps
@@ -94,14 +94,14 @@ final class WorkbenchStore: ObservableObject {
             if legacy {
                 backupLegacyConfig()
             }
-            workspaces = [WorkbenchStore.defaultWorkspace()]
-            apps = WorkbenchStore.defaultApps()
+            workspaces = [WindowTamerStore.defaultWorkspace()]
+            apps = WindowTamerStore.defaultApps()
             selectedWorkspaceId = workspaces[0].id
             if legacy { needsSave = true }
         }
 
         if apps.isEmpty {
-            apps = WorkbenchStore.defaultApps()
+            apps = WindowTamerStore.defaultApps()
             needsSave = true
         }
 
@@ -114,7 +114,7 @@ final class WorkbenchStore: ObservableObject {
     }
 
     private func seedDefaultAppsIfMissing() {
-        for app in WorkbenchStore.defaultApps() {
+        for app in WindowTamerStore.defaultApps() {
             let exists = apps.contains { existing in
                 if app.kind == .app {
                     return existing.kind == .app && existing.bundleId == app.bundleId
@@ -136,7 +136,7 @@ final class WorkbenchStore: ObservableObject {
                 try FileManager.default.copyItem(at: configURL, to: backup)
             }
         } catch {
-            NSLog("Workbench: could not back up old config: \(error)")
+            NSLog("WindowTamer: could not back up old config: \(error)")
         }
     }
 
@@ -150,7 +150,7 @@ final class WorkbenchStore: ObservableObject {
     func saveNow() {
         saveWorkItem?.cancel()
         saveWorkItem = nil
-        let document = WorkbenchDocument(version: 4,
+        let document = WindowTamerDocument(version: 4,
                                          selectedWorkspaceId: selectedWorkspaceId,
                                          workspaces: workspaces,
                                          apps: apps)
@@ -162,7 +162,7 @@ final class WorkbenchStore: ObservableObject {
             let data = try encoder.encode(document)
             try data.write(to: configURL, options: .atomic)
         } catch {
-            NSLog("Workbench: could not save workspaces: \(error)")
+            NSLog("WindowTamer: could not save workspaces: \(error)")
         }
     }
 

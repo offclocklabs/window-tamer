@@ -6,12 +6,12 @@ import UniformTypeIdentifiers
 
 struct PaneEditorPage: View {
     let paneId: UUID
-    @ObservedObject var store: WorkbenchStore
+    @ObservedObject var store: WindowTamerStore
     let onClose: () -> Void
     @State private var draft: PaneConfig
     @State private var apps: [InstalledApp]
 
-    init(paneId: UUID, initial: PaneConfig, store: WorkbenchStore, onClose: @escaping () -> Void) {
+    init(paneId: UUID, initial: PaneConfig, store: WindowTamerStore, onClose: @escaping () -> Void) {
         self.paneId = paneId
         self.store = store
         self.onClose = onClose
@@ -35,7 +35,7 @@ struct PaneEditorPage: View {
                 onBack: { cancel() },
                 onClose: onClose
             )
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -65,7 +65,7 @@ struct PaneEditorPage: View {
                 .padding(14)
             }
 
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
 
             HStack(spacing: 8) {
                 Button(role: .destructive) {
@@ -96,7 +96,7 @@ struct PaneEditorPage: View {
             .padding(.vertical, 12)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(WBTheme.sidebar)
+        .background(WTTheme.sidebar)
     }
 
     @ViewBuilder
@@ -156,7 +156,7 @@ struct PaneEditorPage: View {
                     .padding(.top, 2)
                 }
             }
-            ManagementHint("With two or more apps in this space, a ⇄ button appears in the pane’s top-right corner. When you switch, the previous app is minimized and returns instantly the next time you swap. Workbench positions the app’s real window; interaction is native (no capture or mirroring) and requires Accessibility.")
+            ManagementHint("With two or more apps in this space, a ⇄ button appears in the pane’s top-right corner. When you switch, the previous app is minimized and returns instantly the next time you swap. Window Tamer positions the app’s real window; interaction is native (no capture or mirroring) and requires Accessibility.")
         }
     }
 
@@ -243,7 +243,7 @@ struct PaneEditorPage: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .strokeBorder(isActive ? Color.accentColor.opacity(0.38) : WBTheme.border, lineWidth: 1)
+                .strokeBorder(isActive ? Color.accentColor.opacity(0.38) : WTTheme.border, lineWidth: 1)
         )
     }
 
@@ -395,7 +395,7 @@ struct PaneEditorPage: View {
 
 struct AppEditorPage: View {
     let mode: AppEditorMode
-    @ObservedObject var store: WorkbenchStore
+    @ObservedObject var store: WindowTamerStore
     let onClose: () -> Void
     @State private var name: String
     @State private var kind: PaneKind
@@ -407,7 +407,7 @@ struct AppEditorPage: View {
     @State private var windowTitle: String
     @State private var installedApps: [InstalledApp]
 
-    init(mode: AppEditorMode, store: WorkbenchStore, onClose: @escaping () -> Void) {
+    init(mode: AppEditorMode, store: WindowTamerStore, onClose: @escaping () -> Void) {
         self.mode = mode
         self.store = store
         self.onClose = onClose
@@ -437,13 +437,13 @@ struct AppEditorPage: View {
         VStack(alignment: .leading, spacing: 0) {
             ManagementHeader(
                 title: isEditing ? "Edit App" : "New App",
-                subtitle: "Terminal command, website, or macOS app managed by Workbench.",
+                subtitle: "Terminal command, website, or macOS app managed by Window Tamer.",
                 icon: kind.symbol,
                 backLabel: "Apps",
                 onBack: { store.openAppsPage() },
                 onClose: onClose
             )
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -510,13 +510,13 @@ struct AppEditorPage: View {
                             TextField("", text: $windowTitle, prompt: Text("Title snippet, for apps with multiple windows"))
                                 .textFieldStyle(.roundedBorder)
                         }
-                        ManagementHint("Workbench positions the app’s real window in the pane; interaction is native. Requires Accessibility permission.")
+                        ManagementHint("Window Tamer positions the app’s real window in the pane; interaction is native. Requires Accessibility permission.")
                     }
                 }
                 .padding(14)
             }
 
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
 
             HStack(spacing: 8) {
                 if !isEditing && addToWorkspace {
@@ -542,7 +542,7 @@ struct AppEditorPage: View {
             .padding(.vertical, 12)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(WBTheme.sidebar)
+        .background(WTTheme.sidebar)
     }
 
     private var isEditing: Bool {

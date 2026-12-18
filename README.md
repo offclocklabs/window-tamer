@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="Resources/icon_1024.png" width="108" alt="Workbench app icon" />
+  <img src="Resources/icon_1024.png" width="108" alt="Window Tamer app icon" />
 </p>
 
-<h1 align="center">Workbench</h1>
+<h1 align="center">Window Tamer</h1>
 
 <p align="center">
   <strong>A native macOS window manager that turns every display into a ready-to-use workspace — no screen capture, no mirroring, no wasted title bars.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-0ea5e9" alt="Version 0.1.0" />
+  <img src="https://img.shields.io/badge/version-0.2.0-0ea5e9" alt="Version 0.2.0" />
   <img src="https://img.shields.io/badge/macOS-14%2B-111827?logo=apple&logoColor=white" alt="macOS 14+" />
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6" />
   <img src="https://img.shields.io/badge/SwiftTerm-1.99.6-0f172a" alt="SwiftTerm 1.99.6" />
@@ -20,7 +20,7 @@
 ## Commercial Video
 
 <p align="center">
-  <strong>▶ Workbench commercial</strong> — 24 s · 1080 × 1920 vertical · English
+  <strong>▶ Window Tamer commercial</strong> — 24 s · 1080 × 1920 vertical · English
 </p>
 
 <div align="center">
@@ -30,18 +30,18 @@ https://github.com/user-attachments/assets/6c4badd3-8431-40dc-aa83-cef5a6658735
 </div>
 
 <p align="center">
-  <a href="docs/media/workbench-commercial.mp4">Open or download the MP4</a> · <a href="docs/media/workbench-commercial-poster.jpg">Poster frame</a>
+  <a href="docs/media/window-tamer-commercial.mp4">Open or download the MP4</a> · <a href="docs/media/window-tamer-commercial-poster.jpg">Poster frame</a>
 </p>
 
 ---
 
-**Workbench** gives each physical display its own **setup**: a saved layout of resizable, split panes. When you press **Start**, Workbench opens any missing macOS apps and fits their real windows into the assigned pane rectangles. Apps stay real native windows with full-speed, native interaction. Terminals and websites run in borderless Workbench panes.
+**Window Tamer** gives each physical display its own **setup**: a saved layout of resizable, split panes. When you press **Start**, Window Tamer opens any missing macOS apps and fits their real windows into the assigned pane rectangles. Apps stay real native windows with full-speed, native interaction. Terminals and websites run in borderless Window Tamer panes.
 
 Need more than one app in the same space? Add two or more macOS apps to a single pane and use the floating **⇄** button in the pane's top-right corner to swap between them instantly.
 
-Workbench lives in the **menu bar** — it has no Dock icon and no main titled window. Layouts are saved automatically as readable JSON, and every display has a live proportional thumbnail one click away.
+Window Tamer lives in the **menu bar** — it has no Dock icon and no main titled window. Layouts are saved automatically as readable JSON, and every display has a live proportional thumbnail one click away.
 
-> Native Swift / SwiftUI / AppKit project. The repository is named `window-tamer`; the app is **Workbench** (bundle identifier `com.workbench.app`).
+> Native Swift / SwiftUI / AppKit project. The repository is named `window-tamer`; the app is **Window Tamer** (bundle identifier `com.windowtamer.app`).
 
 ## Download
 
@@ -55,9 +55,9 @@ brew trust DieikRamos/window-tamer
 brew install --cask window-tamer
 ```
 
-The Homebrew 7+ trust step is required for third-party taps. The cask is also available in this repository at [`Casks/window-tamer.rb`](Casks/window-tamer.rb). The Homebrew package installs the same ad-hoc signed `Workbench.app` and requires macOS 14+ on Apple silicon.
+The Homebrew 7+ trust step is required for third-party taps. The cask is also available in this repository at [`Casks/window-tamer.rb`](Casks/window-tamer.rb). The Homebrew package installs the same ad-hoc signed `Window Tamer.app` and requires macOS 14+ on Apple silicon.
 
-- Builds are ad-hoc signed with a stable bundle identity (`com.workbench.app`) and are **not notarized**; on first launch, right-click the app and choose **Open** (or allow it in **System Settings → Privacy & Security**).
+- Builds are ad-hoc signed with a stable bundle identity (`com.windowtamer.app`) and are **not notarized**; on first launch, right-click the app and choose **Open** (or allow it in **System Settings → Privacy & Security**).
 - The release is self-contained and requires macOS 14 or later. Accessibility permission is still required to manage app windows.
 - To build from source instead, follow **Quick Start** below.
 
@@ -69,21 +69,21 @@ Requirements: macOS 14+, Swift 6 command-line tools (Xcode Command Line Tools), 
 git clone <repository-url> window-tamer
 cd window-tamer
 make app
-open dist/Workbench.app
+open "dist/Window Tamer.app"
 ```
 
 To install in `/Applications` (recommended so Accessibility permission stays attached to a stable bundle):
 
 ```bash
-rm -rf /Applications/Workbench.app
-cp -R dist/Workbench.app /Applications/Workbench.app
-open -a /Applications/Workbench.app
+rm -rf "/Applications/Window Tamer.app"
+cp -R "dist/Window Tamer.app" "/Applications/Window Tamer.app"
+open -a "/Applications/Window Tamer.app"
 ```
 
 1. Grant **Accessibility** when macOS asks, under **System Settings → Privacy & Security → Accessibility**. Screen Recording is not required.
-2. Click the Workbench icon (a pair of split panes) in the menu bar.
+2. Click the Window Tamer icon (a pair of split panes) in the menu bar.
 3. In the popover, assign setups to the displays you want to manage — or leave displays **Free**.
-4. Click **Start**. Workbench opens missing apps and fits their windows; click **Manage…** to edit layouts.
+4. Click **Start**. Window Tamer opens missing apps and fits their windows; click **Manage…** to edit layouts.
 
 ## Screenshots
 
@@ -92,7 +92,7 @@ All product images live in [`docs/screens/`](docs/screens/) and are rendered fro
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screens/tray-panel.png" width="330" alt="Workbench menu bar panel" /><br/>
+      <img src="docs/screens/tray-panel.png" width="330" alt="Window Tamer menu bar panel" /><br/>
       <sub><strong>Menu bar panel</strong> — display thumbnails, setup assignment, Start / Stop</sub>
     </td>
     <td align="center" width="50%">
@@ -165,7 +165,7 @@ High-resolution reference renders of the demo setups on managed displays — syn
 - **Multiple displays at once**: **Start** builds every assigned display simultaneously.
 
 ### Real windows, native interaction
-- macOS apps keep running in their own processes; Workbench only **positions and resizes** their real windows through Accessibility (AX) — no pixel capture, snapshots, or synthesized input.
+- macOS apps keep running in their own processes; Window Tamer only **positions and resizes** their real windows through Accessibility (AX) — no pixel capture, snapshots, or synthesized input.
 - **No extra title bars**: macOS app panes use the full available rectangle. Terminal and website panes are borderless and fill the whole pane as well.
 - **Automatic adaptation**: dragging a gutter, changing a display assignment, changing monitor resolution, or moving an app window triggers re-layout; a 0.5 s timer re-fits the window if it is dragged away.
 - **Fixed-size and minimum-size apps**: Calculator and apps that refuse a requested size are centered in the available space instead of being latched to an old size when the pane grows again.
@@ -196,7 +196,7 @@ High-resolution reference renders of the demo setups on managed displays — syn
 flowchart LR
   Status["NSStatusItem<br/>menu bar icon"] --> Tray["TrayPanelView<br/>thumbnails + Start/Stop"]
   Tray --> WM["WindowManager<br/>multi-display geometry + layouts"]
-  Store["WorkbenchStore<br/>workspaces.json v4"] <--> WM
+  Store["WindowTamerStore<br/>workspaces.json v4"] <--> WM
   Screens["NSScreen / CoreGraphics<br/>UUID + visibleFrame"] --> WM
   WM --> Gutters["Gutters<br/>drag / double-click"]
   WM --> Hosts["Borderless panes<br/>SwiftTerm / WKWebView"]
@@ -210,7 +210,7 @@ flowchart LR
 
 | Component | Responsibility |
 | --- | --- |
-| `WorkbenchApp.swift` | Accessory `NSApplication`, `AppDelegate`, keyboard menus, launch/shutdown. |
+| `WindowTamerApp.swift` | Accessory `NSApplication`, `AppDelegate`, keyboard menus, launch/shutdown. |
 | `TrayPanel.swift` | `TrayPanelView` (menu bar popover) and `LayoutMiniPreview` (recursive split thumbnail). |
 | `SidebarView.swift` | Floating management pages: setups home, setup detail, app catalog, step navigation. |
 | `ManagementChrome.swift` | Shared back/close header, section titles, fields, and hints for management pages. |
@@ -223,7 +223,7 @@ flowchart LR
 | `TerminalPane.swift` | SwiftTerm `NSViewRepresentable` (`LocalProcessTerminalView`), login shell, and process cleanup. |
 | `WebPane.swift` | `WKWebView` wrapper for Web panes. |
 | `Theme.swift` | Solid dark palette shared by SwiftUI and AppKit. |
-| `scripts/build-app.sh` | Release/debug build, assembles `dist/Workbench.app`, generates `.icns`, ad-hoc signs with a stable requirement. |
+| `scripts/build-app.sh` | Release/debug build, assembles `dist/Window Tamer.app`, generates `.icns`, ad-hoc signs with a stable requirement. |
 
 The flow is simple: `Store` owns setups and which display gets which setup; `WindowManager` computes each tree's geometry inside the `visibleFrame` of every `NSScreen` and coordinates with `ExternalAppController` so each real window fits its pane rectangle. `TrayPanelView` observes the same `Store`, so thumbnails, assignments, and Active/Stopped state update immediately.
 
@@ -245,8 +245,8 @@ The flow is simple: `Store` owns setups and which display gets which setup; `Win
 ### Build locally
 
 ```bash
-make app        # swift build -c release + bundle dist/Workbench.app + ad-hoc signature
-make run        # build + open dist/Workbench.app
+make app        # swift build -c release + bundle dist/Window Tamer.app + ad-hoc signature
+make run        # build + open "dist/Window Tamer.app"
 make debug      # debug build and run the binary directly (useful for logs)
 make clean      # remove .build and dist
 ```
@@ -256,23 +256,23 @@ Makefile targets:
 | Target | What it does |
 | --- | --- |
 | `make build` | `swift build` (debug, without assembling a bundle). |
-| `make app` | `./scripts/build-app.sh release`: compile release, copy the binary into `dist/Workbench.app`, generate `Workbench.icns`, and sign. |
-| `make run` | Depends on `app` and opens `dist/Workbench.app` via Finder/LaunchServices. |
-| `make debug` | Builds debug and runs `dist/Workbench.app/Contents/MacOS/Workbench` in the terminal. |
+| `make app` | `./scripts/build-app.sh release`: compile release, copy the binary into `dist/Window Tamer.app`, generate `WindowTamer.icns`, and sign. |
+| `make run` | Depends on `app` and opens `dist/Window Tamer.app` via Finder/LaunchServices. |
+| `make debug` | Builds debug and runs `dist/Window Tamer.app/Contents/MacOS/WindowTamer` in the terminal. |
 | `make clean` | Removes `.build` and `dist`. |
 
 ### Install into `/Applications`
 
 ```bash
-rm -rf /Applications/Workbench.app
-cp -R dist/Workbench.app /Applications/Workbench.app
-open -a /Applications/Workbench.app
+rm -rf "/Applications/Window Tamer.app"
+cp -R "dist/Window Tamer.app" "/Applications/Window Tamer.app"
+open -a "/Applications/Window Tamer.app"
 ```
 
 Installing in `/Applications` is recommended so Accessibility permission stays associated with a stable bundle path. `build-app.sh` signs the bundle with:
 
 ```text
-designated => identifier "com.workbench.app"
+designated => identifier "com.windowtamer.app"
 ```
 
 This keeps the TCC identity stable across rebuilds, so **you do not need to grant Accessibility again after every `make app`**.
@@ -282,22 +282,22 @@ This keeps the TCC identity stable across rebuilds, so **you do not need to gran
 The default data file is:
 
 ```text
-~/Library/Application Support/Workbench/workspaces.json
+~/Library/Application Support/Window Tamer/workspaces.json
 ```
 
-For development, point Workbench at another file (the variable is read at process start):
+For development, point Window Tamer at another file (the variable is read at process start):
 
 ```bash
-WORKBENCH_CONFIG=/tmp/wb-test.json ./dist/Workbench.app/Contents/MacOS/Workbench
+WINDOW_TAMER_CONFIG=/tmp/wt-test.json "./dist/Window Tamer.app/Contents/MacOS/WindowTamer"
 ```
 
-> Tip: `open -a` through LaunchServices may not inherit shell environment variables. To use `WORKBENCH_CONFIG`, launch the binary directly (as above) or use `make debug`.
+> Tip: `open -a` through LaunchServices may not inherit shell environment variables. To use `WINDOW_TAMER_CONFIG`, launch the binary directly (as above) or use `make debug`.
 
 The file is created and updated automatically with a ~0.35 s debounce and saved on quit. Migration backups: a version 1 `workspaces.json` is copied to `workspaces.v1.backup.json` before starting fresh.
 
 ## Accessibility Permission
 
-Workbench uses the Accessibility API only to:
+Window Tamer uses the Accessibility API only to:
 
 - discover an app's windows (`AXUIElement` / `AXWindows`);
 - move and resize the real window (`kAXPositionAttribute`, `kAXSizeAttribute`);
@@ -305,28 +305,28 @@ Workbench uses the Accessibility API only to:
 
 It **does not** read screen pixels or inject keyboard/mouse events into apps. That is why **Screen Recording is not required**.
 
-1. Open Workbench from `/Applications`.
+1. Open Window Tamer from `/Applications`.
 2. Open **System Settings → Privacy & Security → Accessibility** (or click **Permissions…** in the menu bar panel).
-3. Turn on the switch for **Workbench**.
-4. Return to Workbench and click **Start** (or **Start / Apply** if already active).
+3. Turn on the switch for **Window Tamer**.
+4. Return to Window Tamer and click **Start** (or **Start / Apply** if already active).
 
-If macOS asks you to reopen the app, quit and reopen Workbench. Because the ad-hoc signature has a stable requirement, rebuilds made with `make app` keep the permission. As a last resort, remove and re-add the app in the Accessibility list (or run `tccutil reset Accessibility com.workbench.app` and grant it again).
+If macOS asks you to reopen the app, quit and reopen Window Tamer. Because the ad-hoc signature has a stable requirement, rebuilds made with `make app` keep the permission. As a last resort, remove and re-add the app in the Accessibility list (or run `tccutil reset Accessibility com.windowtamer.app` and grant it again).
 
-## Using Workbench
+## Using Window Tamer
 
 ### Menu bar panel
 
-Click the Workbench icon in the menu bar to open the panel:
+Click the Window Tamer icon in the menu bar to open the panel:
 
 - **Status**: green dot with "Active on assigned displays", or "Stopped".
 - **Displays**: one row per physical monitor, with a setup thumbnail, display name, resolution, and an assignment menu:
-  - **Free — no setup**: Workbench never touches windows on that display.
+  - **Free — no setup**: Window Tamer never touches windows on that display.
   - **Setup name**: assigns that setup to the display. Assignment is one-to-one: the setup previously on that display is released, and the chosen setup is removed from its previous display if any.
   - Clicking the thumbnail opens **Manage…** with that display's setup selected.
 - **Start**: builds assigned setups on every display at once, starts terminals, and opens missing apps. When already active, the button becomes **Start / Apply** and reapplies layouts, reopens missing apps, and refits windows.
-- **Stop**: closes Workbench panes (including terminals/websites) and returns app windows to their original position and size.
+- **Stop**: closes Window Tamer panes (including terminals/websites) and returns app windows to their original position and size.
 - **Manage…**: opens the floating editing window.
-- **Quit**: exits Workbench, restores windows, and saves everything.
+- **Quit**: exits Window Tamer, restores windows, and saves everything.
 
 The panel is a transient `NSPopover` (420×580): it closes when you click outside or when an app window is raised by **Start**. Click the icon again to see status or click **Stop**. The management window remains available from the icon even when no layout is active.
 
@@ -351,11 +351,11 @@ The panel can stay open while you edit without taking layout space: setups use t
 3. **Choose a pane**: click a pane in the list to open **Edit Pane**. For an app pane, add two or more apps in **Apps in this Space** (for example TextEdit + Calculator) to swap between them in the same space; Save to return to the setup.
 4. **Click Start**: already-open apps are found and fitted; closed apps are launched without stealing focus (`activates = false`); terminals start once a pane has real size.
 5. **Adjust the layout**: drag the gutters between panes (resizable apps adapt; fixed-size apps recenter) or use **Manage…** to split/edit. Ratios are saved when you release the mouse. In panes with multiple apps, click **⇄** in the top-right corner to swap the visible app.
-6. **Stop when done**: **Stop** or **Quit** restores the original position and size of every managed app window (including alternates in stacked panes); Workbench terminals are terminated.
+6. **Stop when done**: **Stop** or **Quit** restores the original position and size of every managed app window (including alternates in stacked panes); Window Tamer terminals are terminated.
 
 ### Keyboard shortcuts
 
-Shortcuts live in the app's main menu (they work when a Workbench window is focused):
+Shortcuts live in the app's main menu (they work when a Window Tamer window is focused):
 
 | Shortcut | Action |
 | --- | --- |
@@ -364,7 +364,7 @@ Shortcuts live in the app's main menu (they work when a Workbench window is focu
 | `⌘E` | Open the selected pane's editor in the floating management window |
 | `⌘0` | Open **Manage Setups…** |
 | `⌘W` | Remove the selected pane |
-| `⌘Q` | Quit Workbench |
+| `⌘Q` | Quit Window Tamer |
 | `⌘Z` / `⇧⌘Z` | Undo / redo in text fields |
 | `⌘X` / `⌘C` / `⌘V` / `⌘A` | Cut / copy / paste / select all in text fields and the focused terminal |
 
@@ -374,7 +374,7 @@ Shortcuts live in the app's main menu (they work when a Workbench window is focu
 
 | `kind` | Main fields | Behavior |
 | --- | --- | --- |
-| `terminal` | `command`, `cwd` | Runs in `$SHELL -l -i -c "<command>"` (or `-l -i` when the command is empty), with `cwd` expanding `~` and falling back to home. Sets `TERM=xterm-256color`, `COLORTERM=truecolor`, `TERM_PROGRAM=Workbench`. Uses SwiftTerm in a borderless window with no header. On remove/stop, sends `SIGTERM` to the process group and then `SIGKILL` if needed. |
+| `terminal` | `command`, `cwd` | Runs in `$SHELL -l -i -c "<command>"` (or `-l -i` when the command is empty), with `cwd` expanding `~` and falling back to home. Sets `TERM=xterm-256color`, `COLORTERM=truecolor`, `TERM_PROGRAM=WindowTamer`. Uses SwiftTerm in a borderless window with no header. On remove/stop, sends `SIGTERM` to the process group and then `SIGKILL` if needed. |
 | `web` | `url` | Loads the URL in `WKWebView` (JavaScript enabled, back/forward gestures). Without a scheme, prepends `https://`. `target=_blank` links open in the same view. |
 | `app` | `appName`, `bundleId`, `appPath`, `windowTitle` (active) + `appStack`, `appStackIndex` (optional) | Locates a running instance by `bundleId`/`appPath` or opens it via `NSWorkspace.openApplication` with `activates = false`, `createsNewApplicationInstance = false`. Finds the AX window preferring `AXStandardWindow` with at least 160×120 px; `windowTitle` filters by title snippet; otherwise picks the largest. Positions/resizes through Accessibility and restores the original frame/minimized state on Stop. With `appStack`, keeps one controller per app: the active app is visible in the space and alternates stay minimized for instant swapping. |
 
@@ -385,7 +385,7 @@ Shortcuts live in the app's main menu (they work when a Workbench window is focu
 - **Geometry**: `WindowManager` computes rectangles in AppKit coordinates and converts them to AX coordinates using the primary display height. The full display area is `visibleFrame` (respecting menu bar/Dock), with a 10 pt gap between split panes.
 - **Auto-fitting**: `applyFrame` always tries to resize (two passes when the app ignores the first request), verifies again after 0.12 s, and a 0.5 s timer refits the window if it is dragged away or closed. Apps that refuse sizing or have a minimum larger than the pane are centered in the available space — no permanent "fixed size" latch.
 - **Backdrop**: a solid dark window behind the app covers the pane in loading/error states and fills the background around fixed-size apps. While the app is running, the backdrop sits at level `normal - 1` (behind normal windows); in loading/error it uses `normal`. `ExternalPaneUIController` skips reordering when the rectangle is unchanged, so layout reconciliation never covers the real window with a black panel.
-- **Restoration**: when removing the pane, changing the display setup, clicking **Stop**, or **Quit**, `stop(restore: true)` unminimizes the app if it was hidden, restores original size/position, and reapplies its original minimized state. An app opened by Workbench remains open at its original position.
+- **Restoration**: when removing the pane, changing the display setup, clicking **Stop**, or **Quit**, `stop(restore: true)` unminimizes the app if it was hidden, restores original size/position, and reapplies its original minimized state. An app opened by Window Tamer remains open at its original position.
 - **Multiple windows**: apps with dialogs/transient panels normally resolve their standard window via `AXStandardWindow`; use `windowTitle` if you need a specific window.
 
 ### Stacked apps in one pane
@@ -395,7 +395,7 @@ A `.app` pane can hold **two or more apps** in the same space. The list lives in
 - **In the UI**: open **Manage… → Setup → [pane] → Edit Pane**; in an `.app` pane, the **Apps in this Space** section shows one row per app (radio to choose the app shown at Start, optional `windowTitle` field, `⋯` menu to change/remove). Use **Add App** to include an installed app or **Choose Another App…** to pick any `.app` via `NSOpenPanel`. The editor prevents duplicate `bundleId` values within the same pane.
 - **Instant swap**: the active app fills the pane rectangle; alternates are opened when the pane starts running and stay **minimized**, preserving their saved frame. The circular **⇄** button (`arrow.left.arrow.right`) appears in the pane's top-right corner only with 2+ apps and stays above the real app window; when clicked, the previous app is minimized, the next is unminimized/resized/raised and receives focus. The button follows the pane during gutter drags and hides when the space is too small.
 - **No recreation**: changing the active app updates `appStackIndex` and reconciles existing `ExternalAppController` instances inside the same `ExternalPaneUIController`; the pane, backdrop, and other panes are never recreated. If an alternate app is removed from the stack, its controller stops and its original window is restored.
-- **Persistence and restoration**: the active index is saved in `workspaces.json` and survives restarting Workbench (the app is only shown when you click **Start**). **Stop**/**Quit** walks every controller in the stack and restores each app's original frame/minimized/hidden state.
+- **Persistence and restoration**: the active index is saved in `workspaces.json` and survives restarting Window Tamer (the app is only shown when you click **Start**). **Stop**/**Quit** walks every controller in the stack and restores each app's original frame/minimized/hidden state.
 - **Menu alternative**: the pane `⋯` menu on the Setup page offers **Swap App in This Space**; the `rectangle.stack N` badge on the pane list summarizes how many apps the space contains.
 
 ## Configuration and workspaces.json
@@ -490,8 +490,8 @@ The file is human-readable JSON, saved with sorted keys and indentation. The cur
 A complete synthetic demo workspace used for documentation screenshots is available at [`docs/demo-workspace.json`](docs/demo-workspace.json). Copy it to `/tmp` before running so the repository file stays unchanged:
 
 ```bash
-cp docs/demo-workspace.json /tmp/workbench-demo.json
-WORKBENCH_CONFIG=/tmp/workbench-demo.json ./dist/Workbench.app/Contents/MacOS/Workbench
+cp docs/demo-workspace.json /tmp/window-tamer-demo.json
+WINDOW_TAMER_CONFIG=/tmp/window-tamer-demo.json "./dist/Window Tamer.app/Contents/MacOS/WindowTamer"
 ```
 
 ### Top-level fields
@@ -513,7 +513,7 @@ WORKBENCH_CONFIG=/tmp/workbench-demo.json ./dist/Workbench.app/Contents/MacOS/Wo
 | `displayUUID` | CoreGraphics UUID of the assigned physical display (optional). |
 | `displayName` | Localized display name at assignment time, used as fallback (optional). |
 
-Assigning a setup to a display clears that setup's previous display and releases the setup that was previously on the target display. Workbench matches a display by `displayUUID` first; if a setup has no UUID, it may match by `displayName`.
+Assigning a setup to a display clears that setup's previous display and releases the setup that was previously on the target display. Window Tamer matches a display by `displayUUID` first; if a setup has no UUID, it may match by `displayName`.
 
 ### Layout tree (`LayoutNode`)
 
@@ -529,7 +529,7 @@ Assigning a setup to a display clears that setup's previous display and releases
 
 Common fields: `title`, `kind` (`terminal`, `web`, `app`). Type-specific fields: `command`/`cwd` (terminal), `url` (web), `appName`/`bundleId`/`appPath`/`windowTitle` (app). The internal `restartKey` (`kind|fields`) detects changes that require recreating the pane/terminal; `.app` panes reconcile in place, including when swapping stacked apps.
 
-For `.app` panes, the optional fields below represent a stack; when absent, Workbench automatically normalizes the legacy pane into a one-item stack:
+For `.app` panes, the optional fields below represent a stack; when absent, Window Tamer automatically normalizes the legacy pane into a one-item stack:
 
 | Field | Meaning |
 | --- | --- |
@@ -583,7 +583,7 @@ The management UI uses the `apps` catalog to populate the **Add App** menu and t
 
 | Variable | Usage |
 | --- | --- |
-| `WORKBENCH_CONFIG` | Alternative path for `workspaces.json`. Use when launching the binary directly for testing (`WORKBENCH_CONFIG=/tmp/wb.json ./dist/Workbench.app/Contents/MacOS/Workbench`). |
+| `WINDOW_TAMER_CONFIG` | Alternative path for `workspaces.json`. Use when launching the binary directly for testing (`WINDOW_TAMER_CONFIG=/tmp/wt.json "./dist/Window Tamer.app/Contents/MacOS/WindowTamer"`). |
 
 ## How Windows Are Managed
 
@@ -597,15 +597,15 @@ The management UI uses the `apps` catalog to populate the **Add App** menu and t
 
 ### Why no capture or mirroring?
 
-The first version tried to show real apps inside a single Workbench window by capturing snapshots and forwarding input via AX/CGEvent. Interaction was slow and limited, so that model was discarded. Today Workbench **manages real windows**: there is no ScreenCaptureKit, `SCStream`, snapshotting, or pixel post-processing. The trade-off is that macOS still sees each managed app as its own window (Mission Control/Dock), but interaction is native at the app's own speed.
+The first version tried to show real apps inside a single Window Tamer window by capturing snapshots and forwarding input via AX/CGEvent. Interaction was slow and limited, so that model was discarded. Today Window Tamer **manages real windows**: there is no ScreenCaptureKit, `SCStream`, snapshotting, or pixel post-processing. The trade-off is that macOS still sees each managed app as its own window (Mission Control/Dock), but interaction is native at the app's own speed.
 
 ## Privacy & Security
 
 - **No screen capture**: no ScreenCaptureKit/Screen Recording API is used; the only permission required is Accessibility.
-- **No backend**: Workbench sends no telemetry, analytics, or data to any server. The only network access comes from websites you configure in `web` panes (`WKWebView`) and commands you run in `terminal` panes.
-- **Local data**: configuration lives in `~/Library/Application Support/Workbench/workspaces.json`; nothing is synced.
+- **No backend**: Window Tamer sends no telemetry, analytics, or data to any server. The only network access comes from websites you configure in `web` panes (`WKWebView`) and commands you run in `terminal` panes.
+- **Local data**: configuration lives in `~/Library/Application Support/Window Tamer/workspaces.json`; nothing is synced.
 - **Shell power**: a Terminal pane executes the command you configured with your user permissions; treat the app catalog as trusted content.
-- **Accessibility scope**: the permission allows moving/resizing windows of other apps; Workbench uses it only for active `.app` panes on assigned setups.
+- **Accessibility scope**: the permission allows moving/resizing windows of other apps; Window Tamer uses it only for active `.app` panes on assigned setups.
 
 ## Development
 
@@ -616,15 +616,15 @@ make debug      # debug bundling + binary run in terminal
 make clean      # remove .build and dist
 ```
 
-- The SwiftPM package declares `platforms: [.macOS(.v14)]`, an executable `Workbench` with `-parse-as-library`, and the SwiftTerm `1.99.6` dependency.
-- Code lives in `Sources/Workbench/` (see the architecture table and repository tree below). There is no Xcode project: `swift build` + `scripts/build-app.sh` assemble the `.app`.
-- To test without touching your real configuration, use `WORKBENCH_CONFIG=/tmp/wb-test.json` and run the binary directly. To exercise real displays/permissions, grant Accessibility to the installed app (or binary) in System Settings.
+- The SwiftPM package declares `platforms: [.macOS(.v14)]`, an executable `Window Tamer` with `-parse-as-library`, and the SwiftTerm `1.99.6` dependency.
+- Code lives in `Sources/WindowTamer/` (see the architecture table and repository tree below). There is no Xcode project: `swift build` + `scripts/build-app.sh` assemble the `.app`.
+- To test without touching your real configuration, use `WINDOW_TAMER_CONFIG=/tmp/wt-test.json` and run the binary directly. To exercise real displays/permissions, grant Accessibility to the installed app (or binary) in System Settings.
 - `scripts/build-app.sh` accepts `debug`/`release` as its first argument; it changes directory to the repository root, so it works from any directory.
 - There is no automated test suite in the repository yet; when contributing, validate `make app` and the manual flow **Start → drag gutter → Stop** on at least one setup with a real app and a terminal/web pane.
 
 ### Manual verification checklist
 
-1. `make app` finishes with `Built dist/Workbench.app`.
+1. `make app` finishes with `Built dist/Window Tamer.app`.
 2. The icon appears in the menu bar (and there is no Dock icon).
 3. **Manage…** opens/closes the floating panel; assigning a setup to a display persists after restarting the app.
 4. **Start** opens missing apps, fits existing ones, and leaves no black panes; dragging a gutter adapts real windows.
@@ -636,7 +636,7 @@ make clean      # remove .build and dist
 
 ```text
 window-tamer/
-├── Package.swift                 # SwiftPM: macOS 14+, Workbench executable, SwiftTerm 1.99.6
+├── Package.swift                 # SwiftPM: macOS 14+, Window Tamer executable, SwiftTerm 1.99.6
 ├── Package.resolved              # dependency pins
 ├── Makefile                      # build/app/run/debug/clean
 ├── README.md                     # this document
@@ -644,14 +644,14 @@ window-tamer/
 ├── Casks/
 │   └── window-tamer.rb           # Homebrew cask definition
 ├── Resources/
-│   └── icon_1024.png             # source icon used to generate Workbench.icns
+│   └── icon_1024.png             # source icon used to generate WindowTamer.icns
 ├── docs/
 │   ├── demo-workspace.json       # synthetic demo configuration (safe to share)
 │   ├── media-kit.md              # screenshot guide + commercial video storyboard
 │   ├── reference-screens.md      # managed screen reference image guide
 │   ├── media/
-│   │   ├── workbench-commercial.mp4         # 24 s vertical commercial (English)
-│   │   └── workbench-commercial-poster.jpg  # poster frame
+│   │   ├── window-tamer-commercial.mp4         # 24 s vertical commercial (English)
+│   │   └── window-tamer-commercial-poster.jpg  # poster frame
 │   └── screens/
 │       ├── management-setups.png # Setups home page
 │       ├── setup-detail.png      # Setup detail page
@@ -664,8 +664,8 @@ window-tamer/
 │   ├── build-app.sh              # build + bundle + .icns + stable ad-hoc codesign
 │   └── make-icon.py              # optional icon_1024.png generator (Pillow)
 └── Sources/
-    └── Workbench/
-        ├── WorkbenchApp.swift    # main accessory app, AppDelegate, menus
+    └── Window Tamer/
+        ├── WindowTamerApp.swift    # main accessory app, AppDelegate, menus
         ├── Models.swift          # PaneConfig, AppDefinition, LayoutNode, Workspace, DisplayInfo
         ├── Store.swift           # JSON v4, migrations, setup↔display assignment, CRUD
         ├── Theme.swift           # solid dark palette
@@ -685,8 +685,8 @@ window-tamer/
 The [`docs/media-kit.md`](docs/media-kit.md) file includes a short commercial storyboard, on-screen copy ideas, color palette, and tips for recording b-roll without exposing personal data. Screenshots are 2× PNGs with synthetic display names and demo data. To capture live footage safely:
 
 ```bash
-cp docs/demo-workspace.json /tmp/workbench-demo.json
-WORKBENCH_CONFIG=/tmp/workbench-demo.json ./dist/Workbench.app/Contents/MacOS/Workbench
+cp docs/demo-workspace.json /tmp/window-tamer-demo.json
+WINDOW_TAMER_CONFIG=/tmp/window-tamer-demo.json "./dist/Window Tamer.app/Contents/MacOS/WindowTamer"
 ```
 
 Use synthetic setup/app names, a clean desktop, and a separate macOS user account or recording display if you need to hide personal information.
@@ -695,29 +695,29 @@ Use synthetic setup/app names, a clean desktop, and a separate macOS user accoun
 
 | Symptom | Likely cause / solution |
 | --- | --- |
-| **Panes start black** | Make sure you are using the current build (the backdrop stays behind the real window while the app is running). Click **Stop** then **Start**. If an app failed to open, the pane should show the error message and **Try Again** — if it is completely black, close and reopen Workbench or rebuild. |
+| **Panes start black** | Make sure you are using the current build (the backdrop stays behind the real window while the app is running). Click **Stop** then **Start**. If an app failed to open, the pane should show the error message and **Try Again** — if it is completely black, close and reopen Window Tamer or rebuild. |
 | **⇄ button does not appear** | It only exists in `.app` panes with an `appStack` of 2+ apps and is hidden when the pane is smaller than ~46×46 pt. Open **Manage… → Setup → [pane] → Apps in this Space**, add another app, and save; the button appears in the top-right corner of the space. |
-| **Alternate app closed while minimized does not return** | If a stack app was closed while minimized, select it with **⇄** (or **Swap App in This Space**) and use **Try Again** / **Start / Apply** to reopen it; Workbench tries to reopen it when switching to that app. |
-| **Apps do not move or open** | Missing or revoked **Accessibility** permission. Open System Settings → Privacy & Security → Accessibility, enable Workbench, and click **Start / Apply**. The panel's **Permissions…** button also opens that settings pane. |
-| **App window not found** | The app may be full screen/protected, may have closed its window, or may only expose transient panels. Open the app's main window, close extra dialogs, or fill in **Window Title** in the pane editor. Workbench ignores transient windows and looks for `AXStandardWindow` with ≥160×120. |
-| **Calculator/other app stays small in the center** | Expected for fixed-size apps or when the app's minimum size is larger than the pane. Workbench tries to resize on every change; if the app refuses, it centers it in the available space. |
-| **Menu bar panel disappeared** | Workbench is an accessory app; check whether the icon is hidden behind other icons/the notch or the app quit. Reopen `/Applications/Workbench.app`. The panel also closes when you click outside — click the icon again. |
+| **Alternate app closed while minimized does not return** | If a stack app was closed while minimized, select it with **⇄** (or **Swap App in This Space**) and use **Try Again** / **Start / Apply** to reopen it; Window Tamer tries to reopen it when switching to that app. |
+| **Apps do not move or open** | Missing or revoked **Accessibility** permission. Open System Settings → Privacy & Security → Accessibility, enable Window Tamer, and click **Start / Apply**. The panel's **Permissions…** button also opens that settings pane. |
+| **App window not found** | The app may be full screen/protected, may have closed its window, or may only expose transient panels. Open the app's main window, close extra dialogs, or fill in **Window Title** in the pane editor. Window Tamer ignores transient windows and looks for `AXStandardWindow` with ≥160×120. |
+| **Calculator/other app stays small in the center** | Expected for fixed-size apps or when the app's minimum size is larger than the pane. Window Tamer tries to resize on every change; if the app refuses, it centers it in the available space. |
+| **Menu bar panel disappeared** | Window Tamer is an accessory app; check whether the icon is hidden behind other icons/the notch or the app quit. Reopen `/Applications/Window Tamer.app`. The panel also closes when you click outside — click the icon again. |
 | **Display changed place/name and setup did not apply** | Assignment uses the display's CoreGraphics UUID; if the monitor was reconnected through another port/adapter, the UUID may change. Reassign the setup in **Manage… → [setup] → Display** (or from the menu bar panel's assignment menu). |
 | **Two identical apps compete for the same pane** | Each app has one real window; avoid using the same app in two active setups at once. |
 | **Terminal is black or has no output** | SwiftTerm only starts the process when the pane has real size; confirm the pane is >20×20 and the command exists in the login shell. Run `make debug` and check the terminal for logs/errors. |
-| **Corrupted/invalid configuration** | Quit Workbench and edit `~/Library/Application Support/Workbench/workspaces.json` (make a copy first). Invalid JSON makes the app start with an empty setup; restore the copy to recover. |
+| **Corrupted/invalid configuration** | Quit Window Tamer and edit `~/Library/Application Support/Window Tamer/workspaces.json` (make a copy first). Invalid JSON makes the app start with an empty setup; restore the copy to recover. |
 | **Old app opened after migration without panes** | Expected: v1 was a prototype that moved windows and is not re-imported. Create new setups or copy the backup in `workspaces.v1.backup.json`. |
 
 ## Known Limitations
 
-- **Real windows**: Mission Control, Dock, and the ⌘Tab switcher still see each managed app as a separate window; Workbench does not merge different processes into one window.
+- **Real windows**: Mission Control, Dock, and the ⌘Tab switcher still see each managed app as a separate window; Window Tamer does not merge different processes into one window.
 - **Accessibility dependency**: apps without an AX window, in native full screen, protected by DRM, or that refuse position/size may not fit; fixed-size apps are centered.
-- **Minimum size**: if an app's minimum is larger than the pane, the window may be larger than its space and visually overlap the gutter/neighbor; Workbench centers it but cannot force a size below the app's minimum.
+- **Minimum size**: if an app's minimum is larger than the pane, the window may be larger than its space and visually overlap the gutter/neighbor; Window Tamer centers it but cannot force a size below the app's minimum.
 - **Multiple windows**: automatic selection picks the largest `AXStandardWindow`; use `windowTitle` for specific cases.
 - **Repeated app**: the same app in two simultaneously active setups (or twice in the same stack, prevented by the editor) competes for the same real window.
-- **Stacked apps**: only the active app in each pane is visible; alternates stay open and minimized by Workbench, so they still appear in the Dock/⌘Tab and can be restored individually by **Stop**. The **⇄** button is a floating Workbench auxiliary window and appears only in panes with 2+ apps; there is no global keyboard shortcut to swap the active app yet.
-- **Terminal**: not a full terminal multiplexer/tab manager; stopping Workbench or removing the pane terminates the corresponding terminal process. Scrollback history is limited to what SwiftTerm keeps in memory.
-- **No Dock/main menu bar**: the app is an accessory; setup operations happen through the menu bar panel and floating management window. Menu shortcuts work when a Workbench window is focused.
+- **Stacked apps**: only the active app in each pane is visible; alternates stay open and minimized by Window Tamer, so they still appear in the Dock/⌘Tab and can be restored individually by **Stop**. The **⇄** button is a floating Window Tamer auxiliary window and appears only in panes with 2+ apps; there is no global keyboard shortcut to swap the active app yet.
+- **Terminal**: not a full terminal multiplexer/tab manager; stopping Window Tamer or removing the pane terminates the corresponding terminal process. Scrollback history is limited to what SwiftTerm keeps in memory.
+- **No Dock/main menu bar**: the app is an accessory; setup operations happen through the menu bar panel and floating management window. Menu shortcuts work when a Window Tamer window is focused.
 - **No launch at login** and no automatic restoration of a "running" state after restarting the app: setups are persisted, but clicking **Start** is explicit.
 - **Display UUID**: depends on the stability of the CoreGraphics UUID provided by macOS; `displayName` fallback is used only when a setup has no UUID.
 - **No license file / signed distribution yet**: the bundle is ad-hoc signed for local use; it is not notarized or distributed through the Mac App Store.
@@ -748,8 +748,8 @@ This is a personal project, but suggestions and pull requests are welcome. Befor
 
 ## History
 
-- **v0.1 / schema v4 (current)** — Workbench becomes a menu bar app with per-display persisted setups, thumbnails, **Start/Stop**, headerless panes, and auto-fitting; manages real windows via Accessibility with frame restoration and fixed backdrop ordering. Adds **stacked apps in one pane** (`appStack`/`appStackIndex`) with a floating **⇄** button for instant swapping, and step-by-step management inside the floating window.
-- **Experimental (discarded)** — attempt to embed real apps in a single Workbench window using ScreenCaptureKit/snapshots and AX/CGEvent input; replaced by real-window management because interaction was slow and limited.
+- **v0.2 / schema v4 (current)** — Renamed the app, bundle (`com.windowtamer.app`), and documentation to **Window Tamer**. Native menu bar app with per-display persisted setups, thumbnails, **Start/Stop**, headerless panes, and auto-fitting; manages real windows via Accessibility with frame restoration and fixed backdrop ordering. Includes **stacked apps in one pane** (`appStack`/`appStackIndex`) with a floating **⇄** button for instant swapping, and step-by-step management inside the floating window.
+- **Experimental (discarded)** — attempt to embed real apps in a single Window Tamer window using ScreenCaptureKit/snapshots and AX/CGEvent input; replaced by real-window management because interaction was slow and limited.
 - **v0.1 / schema v2–v3** — single-window app with sidebar, Terminal/Web panes, and an empty default organization; v1 migration with backup.
 - **v1 prototype** — first proof of concept moving external windows; preserved only as a configuration backup.
 

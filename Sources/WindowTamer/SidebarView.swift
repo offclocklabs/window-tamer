@@ -3,18 +3,18 @@ import SwiftUI
 // MARK: - Home: choose a setup
 
 struct SetupsHomeView: View {
-    @ObservedObject var store: WorkbenchStore
+    @ObservedObject var store: WindowTamerStore
     let onClose: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ManagementHeader(
-                title: "Workbench",
+                title: "Window Tamer",
                 subtitle: "Choose a setup to edit its layout and panes.",
                 icon: "rectangle.split.2x1",
                 onClose: onClose
             )
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
@@ -44,7 +44,7 @@ struct SetupsHomeView: View {
                         ManagementHint("Each setup can be assigned to one display. Displays without a setup stay free.")
                     }
 
-                    Rectangle().fill(WBTheme.border).frame(height: 1)
+                    Rectangle().fill(WTTheme.border).frame(height: 1)
 
                     Button {
                         store.openAppsPage()
@@ -79,7 +79,7 @@ struct SetupsHomeView: View {
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                .strokeBorder(WBTheme.border, lineWidth: 1)
+                                .strokeBorder(WTTheme.border, lineWidth: 1)
                         )
                         .contentShape(Rectangle())
                     }
@@ -89,7 +89,7 @@ struct SetupsHomeView: View {
                 .padding(14)
             }
 
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
             HStack {
                 Text("Menu bar icon · manages per-display setups")
                     .font(.system(size: 10))
@@ -100,7 +100,7 @@ struct SetupsHomeView: View {
             .padding(.vertical, 8)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(WBTheme.sidebar)
+        .background(WTTheme.sidebar)
     }
 
     private func workspaceCard(_ workspace: Workspace) -> some View {
@@ -162,7 +162,7 @@ struct SetupsHomeView: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .strokeBorder(WBTheme.border, lineWidth: 1)
+                .strokeBorder(WTTheme.border, lineWidth: 1)
         )
     }
 
@@ -182,7 +182,7 @@ struct SetupsHomeView: View {
         .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 5, style: .continuous)
-                .strokeBorder(WBTheme.border, lineWidth: 1)
+                .strokeBorder(WTTheme.border, lineWidth: 1)
         )
     }
 }
@@ -190,12 +190,12 @@ struct SetupsHomeView: View {
 // MARK: - Setup detail: edit what is inside the setup
 
 struct SetupDetailView: View {
-    @ObservedObject var store: WorkbenchStore
+    @ObservedObject var store: WindowTamerStore
     let workspaceId: UUID
     let onClose: () -> Void
     @State private var name: String
 
-    init(workspaceId: UUID, store: WorkbenchStore, onClose: @escaping () -> Void) {
+    init(workspaceId: UUID, store: WindowTamerStore, onClose: @escaping () -> Void) {
         self.workspaceId = workspaceId
         self.store = store
         self.onClose = onClose
@@ -226,7 +226,7 @@ struct SetupDetailView: View {
                     onClose()
                 }
             )
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -245,7 +245,7 @@ struct SetupDetailView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(WBTheme.sidebar)
+        .background(WTTheme.sidebar)
     }
 
     private func commitName(_ workspace: Workspace) {
@@ -311,7 +311,7 @@ struct SetupDetailView: View {
                 .help("Choose the display assigned to this setup")
 
                 Text(assigned == nil
-                     ? "Workbench won’t move any windows on this display."
+                     ? "Window Tamer won’t move any windows on this display."
                      : "\(Int(assigned?.frame.width ?? 0)) × \(Int(assigned?.frame.height ?? 0)) · this setup fills the display when started.")
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
@@ -326,7 +326,7 @@ struct SetupDetailView: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(WBTheme.border, lineWidth: 1)
+                    .strokeBorder(WTTheme.border, lineWidth: 1)
             )
         }
     }
@@ -350,7 +350,7 @@ struct SetupDetailView: View {
             .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .strokeBorder(WBTheme.border, lineWidth: 1)
+                    .strokeBorder(WTTheme.border, lineWidth: 1)
             )
 
             VStack(alignment: .leading, spacing: 4) {
@@ -450,7 +450,7 @@ struct SetupDetailView: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .strokeBorder(WBTheme.border, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                .strokeBorder(WTTheme.border, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
         )
     }
 
@@ -522,7 +522,7 @@ struct SetupDetailView: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .strokeBorder(WBTheme.border, lineWidth: 1)
+                .strokeBorder(WTTheme.border, lineWidth: 1)
         )
     }
 
@@ -601,7 +601,7 @@ struct SetupDetailView: View {
 // MARK: - App catalog page
 
 struct AppsCatalogPage: View {
-    @ObservedObject var store: WorkbenchStore
+    @ObservedObject var store: WindowTamerStore
     let onClose: () -> Void
 
     var body: some View {
@@ -614,7 +614,7 @@ struct AppsCatalogPage: View {
                 onBack: { store.openSetupsPage() },
                 onClose: onClose
             )
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
@@ -659,7 +659,7 @@ struct AppsCatalogPage: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(WBTheme.sidebar)
+        .background(WTTheme.sidebar)
     }
 
     private func appRow(_ app: AppDefinition) -> some View {
@@ -718,6 +718,6 @@ struct AppsCatalogPage: View {
         .padding(.vertical, 6)
         .padding(.horizontal, 8)
         .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.white.opacity(0.035)))
-        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(WBTheme.border, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(WTTheme.border, lineWidth: 1))
     }
 }

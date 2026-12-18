@@ -1,7 +1,7 @@
 import SwiftUI
 import AppKit
 
-enum WBTheme {
+enum WTTheme {
     static let windowBackground = Color(red: 0.055, green: 0.061, blue: 0.075)
     static let sidebar = Color(red: 0.073, green: 0.080, blue: 0.098)
     static let paneHeader = Color(red: 0.105, green: 0.116, blue: 0.140)

@@ -7,11 +7,11 @@ app:
 	./scripts/build-app.sh release
 
 run: app
-	open dist/Workbench.app
+	open "dist/Window Tamer.app"
 
 debug:
 	./scripts/build-app.sh debug
-	./dist/Workbench.app/Contents/MacOS/Workbench
+	"./dist/Window Tamer.app/Contents/MacOS/WindowTamer"
 
 clean:
 	rm -rf .build dist

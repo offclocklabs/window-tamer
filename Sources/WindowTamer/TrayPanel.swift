@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 struct TrayPanelView: View {
-    @ObservedObject var store: WorkbenchStore
+    @ObservedObject var store: WindowTamerStore
     let onManage: () -> Void
     let onStart: () -> Void
     let onStop: () -> Void
@@ -11,7 +11,7 @@ struct TrayPanelView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("DISPLAYS")
@@ -28,7 +28,7 @@ struct TrayPanelView: View {
                             screenCard(screen)
                         }
                     }
-                    Text("Displays without a setup stay free — Workbench never touches their windows.")
+                    Text("Displays without a setup stay free — Window Tamer never touches their windows.")
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -36,11 +36,11 @@ struct TrayPanelView: View {
                 }
                 .padding(12)
             }
-            Rectangle().fill(WBTheme.border).frame(height: 1)
+            Rectangle().fill(WTTheme.border).frame(height: 1)
             footer
         }
         .frame(width: 420, height: 580)
-        .background(WBTheme.sidebar)
+        .background(WTTheme.sidebar)
         .preferredColorScheme(.dark)
         .onAppear { store.refreshAccessibility() }
     }
@@ -56,7 +56,7 @@ struct TrayPanelView: View {
                     .foregroundStyle(Color.accentColor)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text("Workbench")
+                Text("Window Tamer")
                     .font(.system(size: 16, weight: .bold))
                 HStack(spacing: 5) {
                     Circle()
@@ -105,7 +105,7 @@ struct TrayPanelView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 7, style: .continuous)
-                        .strokeBorder(WBTheme.strongBorder, lineWidth: 1)
+                        .strokeBorder(WTTheme.strongBorder, lineWidth: 1)
                 )
             }
             .buttonStyle(.plain)
@@ -160,7 +160,7 @@ struct TrayPanelView: View {
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .strokeBorder(WBTheme.border, lineWidth: 1)
+                            .strokeBorder(WTTheme.border, lineWidth: 1)
                     )
                 }
                 .menuStyle(.borderlessButton)
@@ -182,7 +182,7 @@ struct TrayPanelView: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(WBTheme.border, lineWidth: 1)
+                .strokeBorder(WTTheme.border, lineWidth: 1)
         )
     }
 
@@ -201,7 +201,7 @@ struct TrayPanelView: View {
     }
 
     private func cardSubtitle(_ workspace: Workspace?) -> String {
-        guard let workspace else { return "Free — Workbench won’t touch this display" }
+        guard let workspace else { return "Free — Window Tamer won’t touch this display" }
         if workspace.root.isEmptyOrganization { return "Empty setup" }
         let count = store.paneNodes(in: workspace.root).count
         return count == 1 ? "1 pane" : "\(count) panes"

@@ -1,8 +1,8 @@
 # Managed Screen Reference Images
 
-These high-resolution references show what Workbench layouts look like on managed displays. They are rendered from the built-in demo workspace using a SwiftUI reference renderer with **synthetic content, generic project names, and fictional displays** — no real app content, accounts, files, or personal data are included.
+These high-resolution references show what Window Tamer layouts look like on managed displays. They are rendered from the built-in demo workspace using a SwiftUI reference renderer with **synthetic content, generic project names, and fictional displays** — no real app content, accounts, files, or personal data are included.
 
-The layouts mirror the `docs/demo-workspace.json` setups and pane proportions. Workbench itself draws no title bars over panes: Terminal and Web panes are borderless, while macOS App panes show the real app's own native window chrome. The floating **⇄** button appears only on panes with two or more stacked apps.
+The layouts mirror the `docs/demo-workspace.json` setups and pane proportions. Window Tamer itself draws no title bars over panes: Terminal and Web panes are borderless, while macOS App panes show the real app's own native window chrome. The floating **⇄** button appears only on panes with two or more stacked apps.
 
 ## Image inventory
 
@@ -17,14 +17,14 @@ The layouts mirror the `docs/demo-workspace.json` setups and pane proportions. W
 ## What each reference demonstrates
 
 ### Deep Focus — native app pane with stacked apps
-- Real macOS app window with its own traffic lights, toolbar, and document editing surface (no Workbench header stealing space).
+- Real macOS app window with its own traffic lights, toolbar, and document editing surface (no Window Tamer header stealing space).
 - Borderless Web pane with a responsive local dashboard.
 - Borderless Terminal pane with `npm run dev` and Vite-style output.
 - The **⇄** swap badge sits in the top-right corner of the app pane and stays above the app window.
 
 ### Deep Focus (Calculator state) — instant swap + fixed-size centering
 - Same pane, same layout, same post-swap geometry: only the active stacked app changed.
-- Calculator refuses to fill the pane, so Workbench centers it inside the dark pane backdrop instead of stretching or latching it.
+- Calculator refuses to fill the pane, so Window Tamer centers it inside the dark pane backdrop instead of stretching or latching it.
 - The **⇄** button remains available to swap back to the writing app.
 - Useful for a before/after crossfade in a video or a two-frame carousel in a store listing.
 
@@ -45,7 +45,7 @@ The layouts mirror the `docs/demo-workspace.json` setups and pane proportions. W
 
 ## Asset notes for video and store listings
 
-- **Color profile:** sRGB PNG, crisp 2× typography, dark Workbench palette.
+- **Color profile:** sRGB PNG, crisp 2× typography, dark Window Tamer palette.
 - **Crops:** all references are safe to crop; keep the **⇄** badge visible in top-right when showing stacked apps.
 - **Overlay text:** use `reference-deep-focus.png` for the "real windows" beat, `reference-deep-focus-calculator.png` for the "two apps, one space / instant swap" beat, and `reference-build-monitor.png` for the "split your workspace" beat.
 - **Aspect ratios:**
@@ -58,8 +58,8 @@ The layouts mirror the `docs/demo-workspace.json` setups and pane proportions. W
 The synthetic layout data lives in [`demo-workspace.json`](demo-workspace.json). Copy it to `/tmp` before launching so the committed file stays untouched:
 
 ```bash
-cp docs/demo-workspace.json /tmp/workbench-demo.json
-WORKBENCH_CONFIG=/tmp/workbench-demo.json ./dist/Workbench.app/Contents/MacOS/Workbench
+cp docs/demo-workspace.json /tmp/window-tamer-demo.json
+WINDOW_TAMER_CONFIG=/tmp/window-tamer-demo.json "./dist/Window Tamer.app/Contents/MacOS/WindowTamer"
 ```
 
-The display UUIDs and names in the demo are deliberately synthetic; assign your own displays in Workbench if you want to exercise the live layouts.
+The display UUIDs and names in the demo are deliberately synthetic; assign your own displays in Window Tamer if you want to exercise the live layouts.

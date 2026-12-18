@@ -341,7 +341,7 @@ struct AppDefinition: Codable, Identifiable, Equatable {
     }
 }
 
-/// A macOS app discovered in /Applications (or elsewhere) that Workbench can
+/// A macOS app discovered in /Applications (or elsewhere) that Window Tamer can
 /// mirror inside a pane.
 struct InstalledApp: Identifiable, Hashable {
     let name: String

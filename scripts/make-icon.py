@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates workbench/Resources/icon_1024.png (run once; output is committed)."""
+"""Generates Resources/icon_1024.png (run once; output is committed)."""
 from PIL import Image, ImageDraw, ImageFilter
 
 S = 1024

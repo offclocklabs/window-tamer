@@ -12,7 +12,7 @@ enum ExternalAppStatus: Equatable {
 
 /// Owns one real macOS app window for an `.app` pane and tiles it into the
 /// pane's body rectangle using Accessibility. The app keeps running natively;
-/// Workbench never captures or mirrors its pixels.
+/// Window Tamer never captures or mirrors its pixels.
 final class ExternalAppController: ObservableObject {
     let paneId: UUID
     let config: PaneConfig
@@ -161,7 +161,7 @@ final class ExternalAppController: ObservableObject {
     }
 
     /// Re-asserts the tiled frame and brings the real window forward without
-    /// stealing activation from Workbench.
+    /// stealing activation from Window Tamer.
     func bringToFront() {
         guard active, visible, let target, let rect = bodyRect else { return }
         if axBool(target.window, kAXMinimizedAttribute) == true {
@@ -207,7 +207,7 @@ final class ExternalAppController: ObservableObject {
         setStatus(.launching)
 
         guard AXIsProcessTrusted() else {
-            fail("Accessibility permission required: enable Workbench in System Settings → Privacy & Security → Accessibility, then click Try Again.")
+            fail("Accessibility permission required: enable Window Tamer in System Settings → Privacy & Security → Accessibility, then click Try Again.")
             return
         }
 

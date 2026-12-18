@@ -21,9 +21,9 @@ final class PaneHostWindowController: NSObject, NSWindowDelegate {
     let restartKey: String
     let node: LayoutNode
     private let window: KeyableWindow
-    private let store: WorkbenchStore
+    private let store: WindowTamerStore
 
-    init(node: LayoutNode, pane: PaneConfig, store: WorkbenchStore) {
+    init(node: LayoutNode, pane: PaneConfig, store: WindowTamerStore) {
         self.nodeId = node.id
         self.restartKey = pane.restartKey
         self.node = node
@@ -34,7 +34,7 @@ final class PaneHostWindowController: NSObject, NSWindowDelegate {
                                defer: false)
         super.init()
         window.isOpaque = true
-        window.backgroundColor = WBTheme.nsWindowBackground
+        window.backgroundColor = WTTheme.nsWindowBackground
         window.hasShadow = false
         window.isReleasedWhenClosed = false
         window.tabbingMode = .disallowed
@@ -81,7 +81,7 @@ final class GutterWindowController: NSObject {
     private let window: GutterWindow
     private let view: GutterView
 
-    init(splitId: UUID, axis: SplitAxis, rect: CGRect, contentLength: CGFloat, store: WorkbenchStore) {
+    init(splitId: UUID, axis: SplitAxis, rect: CGRect, contentLength: CGFloat, store: WindowTamerStore) {
         self.splitId = splitId
         window = GutterWindow(contentRect: rect,
                               styleMask: [.borderless],
@@ -202,7 +202,7 @@ final class GutterView: NSView {
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        WBTheme.nsGap.setFill()
+        WTTheme.nsGap.setFill()
         bounds.fill()
         let active = hovering || dragging
         let handle: NSRect
@@ -250,7 +250,7 @@ final class GutterView: NSView {
 
 final class ExternalPaneUIController {
     let paneId: UUID
-    private let store: WorkbenchStore
+    private let store: WindowTamerStore
     private(set) var pane: PaneConfig
     private let backdropModel: ExternalBackdropModel
     private let backdropWindow: KeyableWindow
@@ -260,7 +260,7 @@ final class ExternalPaneUIController {
     private var lastPaneRect: CGRect = .zero
     private(set) var isShown = false
 
-    init(node: LayoutNode, pane: PaneConfig, store: WorkbenchStore) {
+    init(node: LayoutNode, pane: PaneConfig, store: WindowTamerStore) {
         self.paneId = node.id
         self.store = store
 
@@ -290,7 +290,7 @@ final class ExternalPaneUIController {
                                      defer: false)
         self.backdropWindow = backdrop
         backdrop.isOpaque = true
-        backdrop.backgroundColor = WBTheme.nsWindowBackground
+        backdrop.backgroundColor = WTTheme.nsWindowBackground
         backdrop.hasShadow = false
         backdrop.isReleasedWhenClosed = false
         backdrop.tabbingMode = .disallowed
@@ -512,7 +512,7 @@ final class EmptyWorkspaceWindowController: NSObject {
     let workspaceId: UUID
     private let window: KeyableWindow
 
-    init(store: WorkbenchStore, workspace: Workspace) {
+    init(store: WindowTamerStore, workspace: Workspace) {
         workspaceId = workspace.id
         window = KeyableWindow(contentRect: .zero,
                                styleMask: [.borderless],
@@ -520,7 +520,7 @@ final class EmptyWorkspaceWindowController: NSObject {
                                defer: false)
         super.init()
         window.isOpaque = true
-        window.backgroundColor = WBTheme.nsWindowBackground
+        window.backgroundColor = WTTheme.nsWindowBackground
         window.hasShadow = true
         window.isReleasedWhenClosed = false
         window.tabbingMode = .disallowed
@@ -560,7 +560,7 @@ final class EmptyWorkspaceWindowController: NSObject {
 // MARK: - Window manager / layout engine
 
 final class WindowManager: NSObject, ObservableObject {
-    let store: WorkbenchStore
+    let store: WindowTamerStore
     private let paneGap: CGFloat = 10
 
     private var statusItem: NSStatusItem?
@@ -578,7 +578,7 @@ final class WindowManager: NSObject, ObservableObject {
     private var shuttingDown = false
     private var cancellables = Set<AnyCancellable>()
 
-    init(store: WorkbenchStore) {
+    init(store: WindowTamerStore) {
         self.store = store
         super.init()
     }
@@ -624,7 +624,7 @@ final class WindowManager: NSObject, ObservableObject {
 
         // Show the new menu bar panel once after upgrading from the old
         // sidebar-based version so the change is easy to discover.
-        let introKey = "Workbench.didShowMenuBarIntro.v1"
+        let introKey = "WindowTamer.didShowMenuBarIntro.v1"
         if !UserDefaults.standard.bool(forKey: introKey) {
             UserDefaults.standard.set(true, forKey: introKey)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
@@ -654,10 +654,10 @@ final class WindowManager: NSObject, ObservableObject {
     private func buildMenuBarItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
-            let image = NSImage(systemSymbolName: "rectangle.split.2x1", accessibilityDescription: "Workbench")
+            let image = NSImage(systemSymbolName: "rectangle.split.2x1", accessibilityDescription: "Window Tamer")
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "Workbench"
+            button.toolTip = "Window Tamer"
             button.target = self
             button.action = #selector(togglePopover(_:))
         }
@@ -988,7 +988,7 @@ final class WindowManager: NSObject, ObservableObject {
                                    backing: .buffered,
                                    defer: false)
         window.isOpaque = true
-        window.backgroundColor = WBTheme.nsWindowBackground
+        window.backgroundColor = WTTheme.nsWindowBackground
         window.hasShadow = true
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
@@ -1046,7 +1046,7 @@ final class WindowManager: NSObject, ObservableObject {
 }
 
 struct SidebarRoot: View {
-    @ObservedObject var store: WorkbenchStore
+    @ObservedObject var store: WindowTamerStore
     let onClose: () -> Void
 
     var body: some View {
@@ -1072,7 +1072,7 @@ struct SidebarRoot: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(WBTheme.sidebar)
+        .background(WTTheme.sidebar)
     }
 
     private func appEditorIdentity(_ mode: AppEditorMode) -> String {

@@ -10,14 +10,14 @@ struct PaneHostRoot: View {
         if let pane = node.pane {
             PaneChromeView(node: node, pane: pane)
         } else {
-            WBTheme.paneBody
+            WTTheme.paneBody
         }
     }
 }
 
 struct PaneChromeView: View {
     @ObservedObject var node: LayoutNode
-    @EnvironmentObject var store: WorkbenchStore
+    @EnvironmentObject var store: WindowTamerStore
     let pane: PaneConfig
 
     private var isSelected: Bool { store.selectedPaneId == node.id }
@@ -25,7 +25,7 @@ struct PaneChromeView: View {
     var body: some View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(WBTheme.paneBody)
+            .background(WTTheme.paneBody)
             .overlay(
                 Rectangle()
                     .strokeBorder(isSelected ? Color.accentColor.opacity(0.75) : Color.clear,
@@ -77,7 +77,7 @@ private struct ExternalPlaceholderContent: View {
 
     var body: some View {
         ZStack {
-            WBTheme.paneBody
+            WTTheme.paneBody
             switch controller.status {
             case .launching, .waiting:
                 VStack(spacing: 10) {
@@ -121,7 +121,7 @@ private struct ExternalPlaceholderContent: View {
 struct AppStackSwapButton: View {
     @ObservedObject var model: ExternalBackdropModel
     let paneId: UUID
-    @EnvironmentObject var store: WorkbenchStore
+    @EnvironmentObject var store: WindowTamerStore
     @State private var hovering = false
 
     private var pane: PaneConfig { model.pane }
@@ -178,7 +178,7 @@ struct AppStackSwapButton: View {
 // MARK: - Empty organization
 
 struct EmptyOrganizationView: View {
-    @ObservedObject var store: WorkbenchStore
+    @ObservedObject var store: WindowTamerStore
     let workspace: Workspace
 
     var body: some View {
@@ -195,7 +195,7 @@ struct EmptyOrganizationView: View {
             VStack(spacing: 5) {
                 Text("Empty Setup")
                     .font(.system(size: 18, weight: .semibold))
-                Text("Choose an app to fill \(workspace.name). Terminals and websites live in Workbench panes; macOS apps are real windows positioned in the space — 100% native interaction.")
+                Text("Choose an app to fill \(workspace.name). Terminals and websites live in Window Tamer panes; macOS apps are real windows positioned in the space — 100% native interaction.")
                     .font(.system(size: 11.5))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -235,7 +235,7 @@ struct EmptyOrganizationView: View {
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                .strokeBorder(WBTheme.border, lineWidth: 1)
+                                .strokeBorder(WTTheme.border, lineWidth: 1)
                         )
                     }
                     .buttonStyle(.plain)
@@ -253,6 +253,6 @@ struct EmptyOrganizationView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(WBTheme.windowBackground)
+        .background(WTTheme.windowBackground)
     }
 }

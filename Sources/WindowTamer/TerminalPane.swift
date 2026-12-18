@@ -80,7 +80,7 @@ struct TerminalPaneView: NSViewRepresentable {
         var environment = envDict
         environment["TERM"] = "xterm-256color"
         environment["COLORTERM"] = "truecolor"
-        environment["TERM_PROGRAM"] = "Workbench"
+        environment["TERM_PROGRAM"] = "WindowTamer"
         if (environment["LANG"] ?? "").isEmpty {
             environment["LANG"] = "en_US.UTF-8"
         }

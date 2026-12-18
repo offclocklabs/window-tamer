@@ -3,7 +3,7 @@ import SwiftUI
 import ApplicationServices
 
 @main
-struct WorkbenchMain {
+struct WindowTamerMain {
     static func main() {
         let app = NSApplication.shared
         let delegate = AppDelegate()
@@ -14,14 +14,14 @@ struct WorkbenchMain {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private var store: WorkbenchStore!
+    private var store: WindowTamerStore!
     private var windowManager: WindowManager!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSWindow.allowsAutomaticWindowTabbing = false
         NSApp.appearance = NSAppearance(named: .darkAqua)
 
-        store = WorkbenchStore()
+        store = WindowTamerStore()
         if !AXIsProcessTrusted() {
             let promptKey = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
             _ = AXIsProcessTrustedWithOptions([promptKey: true] as CFDictionary)
@@ -90,16 +90,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // App menu
         let appMenuItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About Workbench",
+        appMenu.addItem(withTitle: "About Window Tamer",
                         action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
                         keyEquivalent: "")
         appMenu.addItem(.separator())
-        let hideItem = NSMenuItem(title: "Hide Workbench",
+        let hideItem = NSMenuItem(title: "Hide Window Tamer",
                                   action: #selector(NSApplication.hide(_:)),
                                   keyEquivalent: "h")
         hideItem.target = NSApp
         appMenu.addItem(hideItem)
-        let quitItem = NSMenuItem(title: "Quit Workbench",
+        let quitItem = NSMenuItem(title: "Quit Window Tamer",
                                   action: #selector(quit),
                                   keyEquivalent: "q")
         quitItem.target = self
