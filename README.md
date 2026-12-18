@@ -739,12 +739,17 @@ Ideas for future iterations (not implemented yet):
 
 ## Contributing
 
-This is a personal project, but suggestions and pull requests are welcome. Before opening a PR:
+Window Tamer is created and maintained by [Dieik Ramos](https://github.com/DieikRamos). Suggestions and pull requests from collaborators and the community are welcome. Before opening a PR:
 
 1. Run `make app` and verify the bundle builds and signs cleanly.
 2. Test the **Start → drag gutter → Stop** flow on at least one setup with a real app and a Terminal/Web pane.
 3. Keep commits in [Conventional Commits](https://www.conventionalcommits.org/) style (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`).
 4. Clearly describe before/after behavior and, if possible, attach a sanitized screenshot (no personal data).
+
+## Credits
+
+- **Creator & lead collaborator:** [Dieik Ramos (@DieikRamos)](https://github.com/DieikRamos)
+- **Community collaborators:** thanks to everyone who reports issues, tests layouts, or contributes code and documentation — see the [contributors graph](../../graphs/contributors).
 
 ## History
 
@@ -755,4 +760,4 @@ This is a personal project, but suggestions and pull requests are welcome. Befor
 
 ## License
 
-No license file is included yet. All rights reserved by the project authors; please open an issue before reusing the code or assets.
+No license file is included yet. All rights reserved by Dieik Ramos and contributors; please open an issue before reusing the code or assets.
