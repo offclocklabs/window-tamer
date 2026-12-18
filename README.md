@@ -50,8 +50,8 @@ Prebuilt packages are published on the repository's [Releases page](../../releas
 ### Homebrew
 
 ```bash
-brew tap DieikRamos/window-tamer
-brew trust DieikRamos/window-tamer
+brew tap offclocklabs/window-tamer
+brew trust offclocklabs/window-tamer
 brew install --cask window-tamer
 ```
 
