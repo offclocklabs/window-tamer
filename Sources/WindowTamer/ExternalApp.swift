@@ -45,6 +45,11 @@ final class ExternalAppController: ObservableObject {
     private var resolveWorkItem: DispatchWorkItem?
     private var snapTimer: Timer?
     private var attempts = 0
+    /// While the screen is locked / the session is asleep, Accessibility can
+    /// temporarily stop reporting frames. Treat that as a pause, never as
+    /// the user closing the window.
+    private var systemPaused = false
+    private var missingFrameChecks = 0
 
     init(paneId: UUID, config: PaneConfig) {
         self.paneId = paneId
@@ -57,6 +62,7 @@ final class ExternalAppController: ObservableObject {
     /// their own process with their real window minimized so switching is
     /// instant and does not relaunch or restore the original frame.
     func present(bodyAXRect: CGRect, visible: Bool, activate: Bool = false) {
+        guard !systemPaused else { return }
         active = true
         self.visible = visible
         bodyRect = bodyAXRect
@@ -131,6 +137,8 @@ final class ExternalAppController: ObservableObject {
         active = false
         visible = false
         activatePending = false
+        systemPaused = false
+        missingFrameChecks = 0
         hasStartedResolve = false
         cancelResolve()
         stopSnapTimer()
@@ -154,10 +162,64 @@ final class ExternalAppController: ObservableObject {
     }
 
     func retry() {
-        guard active else { return }
+        guard active, !systemPaused else { return }
         target = nil
+        missingFrameChecks = 0
         resolveGeneration += 1
         resolve(forceOpen: true)
+    }
+
+    /// Stops all frame polling and pending verification before the display
+    /// sleeps or the screen locks. The current target is kept so the app can
+    /// be tiled again as soon as the session is active.
+    func pauseForSystemLock() {
+        systemPaused = true
+        missingFrameChecks = 0
+        verifyWorkItem?.cancel()
+        verifyWorkItem = nil
+        stopSnapTimer()
+    }
+
+    /// Re-acquires the real window (AX element references can be invalidated
+    /// by sleep/lock) while preserving the original frame/minimized/hidden
+    /// state, then re-applies the pane geometry. If the app or its window
+    /// disappeared during the pause, reopen/re-resolve from scratch.
+    func resumeAfterSystemUnlock() {
+        systemPaused = false
+        missingFrameChecks = 0
+        guard active else { return }
+
+        if visible {
+            if let target {
+                if !target.app.isTerminated,
+                   let window = findWindow(pid: target.app.processIdentifier) {
+                    let refreshed = Target(app: target.app,
+                                           window: window,
+                                           originalFrame: target.originalFrame,
+                                           originalMinimized: target.originalMinimized,
+                                           originalHidden: target.originalHidden)
+                    self.target = refreshed
+                    if !refreshed.originalHidden, refreshed.app.isHidden {
+                        _ = refreshed.app.unhide()
+                    }
+                    if let rect = bodyRect {
+                        applyFrame(rect, raise: true)
+                    }
+                    startSnapTimer()
+                } else {
+                    self.target = nil
+                    expectedAXFrame = nil
+                    hasStartedResolve = false
+                    resolve(forceOpen: false)
+                }
+            } else {
+                expectedAXFrame = nil
+                hasStartedResolve = false
+                resolve(forceOpen: false)
+            }
+        } else if let target {
+            _ = axSetBool(target.window, kAXMinimizedAttribute, true)
+        }
     }
 
     /// Re-asserts the tiled frame and brings the real window forward without
@@ -266,7 +328,7 @@ final class ExternalAppController: ObservableObject {
     }
 
     private func waitForWindow(app: NSRunningApplication, generation: Int) {
-        guard active, target == nil, resolveGeneration == generation, !app.isTerminated else { return }
+        guard active, !systemPaused, target == nil, resolveGeneration == generation, !app.isTerminated else { return }
         if let window = findWindow(pid: app.processIdentifier) {
             let frame = axFrame(window) ?? .zero
             let minimized = axBool(window, kAXMinimizedAttribute) ?? false
@@ -339,6 +401,7 @@ final class ExternalAppController: ObservableObject {
 
     private func fail(_ message: String) {
         cancelResolve()
+        missingFrameChecks = 0
         stopSnapTimer()
         verifyWorkItem?.cancel()
         verifyWorkItem = nil
@@ -355,7 +418,7 @@ final class ExternalAppController: ObservableObject {
     // MARK: Frame syncing
 
     private func applyFrame(_ rect: CGRect, raise: Bool, verify: Bool = true) {
-        guard let target else { return }
+        guard !systemPaused, let target else { return }
         if target.app.isHidden { _ = target.app.unhide() }
         _ = axSetBool(target.window, kAXMinimizedAttribute, false)
 
@@ -391,7 +454,8 @@ final class ExternalAppController: ObservableObject {
         guard verify else { return }
         let generation = resolveGeneration
         let item = DispatchWorkItem { [weak self] in
-            guard let self, self.active, self.visible, self.resolveGeneration == generation,
+            guard let self, !self.systemPaused, self.active, self.visible,
+                  self.resolveGeneration == generation,
                   let currentTarget = self.target, self.bodyRect == rect else { return }
             if axBool(currentTarget.window, kAXMinimizedAttribute) == true { return }
             guard let frame = axFrame(currentTarget.window) else { return }
@@ -423,13 +487,17 @@ final class ExternalAppController: ObservableObject {
     }
 
     private func snapIfNeeded() {
-        guard active, visible, let target, let rect = bodyRect else { return }
-        if axBool(target.window, kAXMinimizedAttribute) == true { return }
-        guard let frame = axFrame(target.window) else {
-            // The real window was closed by the user.
-            fail("The \(displayName) window was closed.")
+        guard active, visible, !systemPaused, !isSystemScreenLocked(),
+              let target, let rect = bodyRect else { return }
+        if axBool(target.window, kAXMinimizedAttribute) == true {
+            missingFrameChecks = 0
             return
         }
+        guard let frame = axFrame(target.window) else {
+            handleMissingTargetFrame(target, rect: rect)
+            return
+        }
+        missingFrameChecks = 0
         let expected = expectedAXFrame ?? rect
         let tolerance: CGFloat = 3.0
         if abs(frame.minX - expected.minX) > tolerance ||
@@ -439,6 +507,42 @@ final class ExternalAppController: ObservableObject {
             applyFrame(rect, raise: false)
         }
     }
+
+    /// A missing frame can be transient (screen lock, wake, an app briefly
+    /// replacing its AX window). Try to re-acquire the real window first and
+    /// only report "window was closed" after several failed checks.
+    private func handleMissingTargetFrame(_ target: Target, rect: CGRect) {
+        guard !systemPaused, !isSystemScreenLocked() else { return }
+        if !target.app.isTerminated,
+           let window = findWindow(pid: target.app.processIdentifier) {
+            self.target = Target(app: target.app,
+                                 window: window,
+                                 originalFrame: target.originalFrame,
+                                 originalMinimized: target.originalMinimized,
+                                 originalHidden: target.originalHidden)
+            missingFrameChecks = 0
+            applyFrame(rect, raise: true)
+            return
+        }
+        missingFrameChecks += 1
+        guard missingFrameChecks >= 4 else { return }
+        missingFrameChecks = 0
+        // The real window was closed by the user.
+        fail("The \(displayName) window was closed.")
+    }
+}
+
+// MARK: - Session state
+
+/// True while the macOS login session is locked. AX calls may temporarily
+/// return no window frames in this state; callers must not treat that as a
+/// closed window.
+func isSystemScreenLocked() -> Bool {
+    guard let session = CGSessionCopyCurrentDictionary() as? [String: Any],
+          let locked = session["CGSSessionScreenIsLocked"] as? NSNumber else {
+        return false
+    }
+    return locked.boolValue
 }
 
 // MARK: - AX helpers

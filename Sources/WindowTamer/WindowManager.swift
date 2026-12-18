@@ -491,6 +491,18 @@ final class ExternalPaneUIController {
         }
     }
 
+    func pauseForSystemLock() {
+        for controller in controllers.values {
+            controller.pauseForSystemLock()
+        }
+    }
+
+    func resumeAfterSystemUnlock() {
+        for controller in controllers.values {
+            controller.resumeAfterSystemUnlock()
+        }
+    }
+
     func stop(restore: Bool) {
         isShown = false
         for controller in controllers.values {
@@ -576,7 +588,19 @@ final class WindowManager: NSObject, ObservableObject {
     private var pendingReconcile = false
     private var retryFailedOnce = false
     private var shuttingDown = false
+    private var systemSuspended = false
+    private var workspaceLifecycleObservers: [NSObjectProtocol] = []
+    private var distributedLifecycleObservers: [NSObjectProtocol] = []
     private var cancellables = Set<AnyCancellable>()
+
+    deinit {
+        for token in workspaceLifecycleObservers {
+            NSWorkspace.shared.notificationCenter.removeObserver(token)
+        }
+        for token in distributedLifecycleObservers {
+            DistributedNotificationCenter.default().removeObserver(token)
+        }
+    }
 
     init(store: WindowTamerStore) {
         self.store = store
@@ -588,6 +612,7 @@ final class WindowManager: NSObject, ObservableObject {
     func start() {
         refreshDisplays()
         buildMenuBarItem()
+        observeSystemLifecycle()
 
         store.onPaneRemoved = { [weak self] paneId in
             self?.handlePaneRemoved(paneId)
@@ -600,8 +625,9 @@ final class WindowManager: NSObject, ObservableObject {
         NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)
             .sink { [weak self] _ in
                 DispatchQueue.main.async {
-                    self?.refreshDisplays()
-                    self?.reconcile()
+                    guard let self, !self.systemSuspended else { return }
+                    self.refreshDisplays()
+                    self.reconcile()
                 }
             }
             .store(in: &cancellables)
@@ -631,6 +657,69 @@ final class WindowManager: NSObject, ObservableObject {
                 self?.togglePopover(nil)
             }
         }
+    }
+
+    // MARK: System lifecycle (lock / sleep / wake)
+
+    private func observeSystemLifecycle() {
+        let workspaceCenter = NSWorkspace.shared.notificationCenter
+        let suspendNames: [Notification.Name] = [
+            NSWorkspace.willSleepNotification,
+            NSWorkspace.screensDidSleepNotification,
+            NSWorkspace.sessionDidResignActiveNotification,
+        ]
+        let resumeNames: [Notification.Name] = [
+            NSWorkspace.didWakeNotification,
+            NSWorkspace.screensDidWakeNotification,
+            NSWorkspace.sessionDidBecomeActiveNotification,
+        ]
+        for name in suspendNames {
+            let token = workspaceCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                self?.systemDidSuspend()
+            }
+            workspaceLifecycleObservers.append(token)
+        }
+        for name in resumeNames {
+            let token = workspaceCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                self?.systemDidResume()
+            }
+            workspaceLifecycleObservers.append(token)
+        }
+        let distributed = DistributedNotificationCenter.default()
+        let lockToken = distributed.addObserver(forName: Notification.Name("com.apple.screenIsLocked"),
+                                                object: nil,
+                                                queue: .main) { [weak self] _ in
+            self?.systemDidSuspend()
+        }
+        distributedLifecycleObservers.append(lockToken)
+        let unlockToken = distributed.addObserver(forName: Notification.Name("com.apple.screenIsUnlocked"),
+                                                  object: nil,
+                                                  queue: .main) { [weak self] _ in
+            self?.systemDidResume()
+        }
+        distributedLifecycleObservers.append(unlockToken)
+    }
+
+    private func systemDidSuspend() {
+        guard !shuttingDown else { return }
+        guard !systemSuspended else { return }
+        systemSuspended = true
+        for external in externalPanes.values {
+            external.pauseForSystemLock()
+        }
+    }
+
+    private func systemDidResume() {
+        guard !shuttingDown else { return }
+        // Wake notifications can arrive while the lock screen is still up.
+        // Wait for the actual unlock/session-active notification.
+        guard !isSystemScreenLocked() else { return }
+        systemSuspended = false
+        for external in externalPanes.values {
+            external.resumeAfterSystemUnlock()
+        }
+        refreshDisplays()
+        reconcile()
     }
 
     private func refreshDisplays() {
@@ -796,7 +885,7 @@ final class WindowManager: NSObject, ObservableObject {
     // MARK: Reconcile
 
     private func reconcile() {
-        guard !shuttingDown else { return }
+        guard !shuttingDown, !systemSuspended else { return }
         if reconciling {
             pendingReconcile = true
             return
@@ -1032,6 +1121,14 @@ final class WindowManager: NSObject, ObservableObject {
         shuttingDown = true
         store.onPaneRemoved = nil
         cancellables.removeAll()
+        for token in workspaceLifecycleObservers {
+            NSWorkspace.shared.notificationCenter.removeObserver(token)
+        }
+        workspaceLifecycleObservers.removeAll()
+        for token in distributedLifecycleObservers {
+            DistributedNotificationCenter.default().removeObserver(token)
+        }
+        distributedLifecycleObservers.removeAll()
         popover?.performClose(nil)
         popover = nil
         if let statusItem {
